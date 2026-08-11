@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technology Solutions & Certifications | Ivy Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --green: #0d8a5e;
+  --green-light: #10b981;
+  --green-glow: rgba(13,138,94,0.3);
+  --navy: #0a1628;
+  --navy-light: #111d32;
+  --navy-lighter: #1a2744;
+  --white: #ffffff;
+  --off-white: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-400: #94a3b8;
+  --gray-600: #475569;
+  --gray-800: #1e293b;
+  --comptia: #c41230;
+  --pecb: #0056b3;
+  --isaca: #4a148c;
+  --sace: #d97706;
+  --expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --flag-za-green: #007A4D;
+  --flag-za-gold: #FFB612;
+  --flag-us-red: #B22234;
+  --flag-us-blue: #3C3B6E;
+  --flag-eu-blue: #003399;
+  --flag-eu-gold: #FFCC00;
+  --flag-cn-red: #DE2910;
+  --flag-cn-gold: #FFDE00;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: var(--white);
+  color: var(--gray-800);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Scroll Progress */
+.scroll-progress {
+  position: fixed; left: 24px; top: 50%;
+  transform: translateY(-50%);
+  width: 2px; height: 120px;
+  background: var(--gray-200);
+  z-index: 999; border-radius: 2px;
+}
+.scroll-progress-bar { width: 100%; background: var(--green); border-radius: 2px; transition: height 0.1s linear; }
+.scroll-progress-dot {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 32px; height: 32px; background: var(--white);
+  border: 2px solid var(--green); border-radius: 50%;
+  box-shadow: 0 0 20px var(--green-glow);
+  display: flex; align-items: center; justify-content: center;
+  transition: top 0.1s linear;
+}
+.scroll-progress-dot img { width: 18px; height: 18px; object-fit: contain; }
+@media (max-width: 1024px) { .scroll-progress { display: none; } }
+
+/* Top Bar */
+.top-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 40px;
+  background: var(--navy); z-index: 1001;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; font-size: 0.75rem;
+  transition: all 0.4s var(--expo);
+}
+.top-bar.scrolled {
+  background: rgba(10,22,40,0.95); backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(13,138,94,0.3);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+.top-bar-left, .top-bar-right { display: flex; align-items: center; gap: 1rem; }
+.top-bar a { color: var(--gray-400); text-decoration: none; transition: color 0.3s; display: flex; align-items: center; gap: 0.4rem; }
+.top-bar a:hover { color: var(--green-light); }
+.top-bar-divider { width: 1px; height: 16px; background: var(--gray-600); }
+.live-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse-dot 2s infinite; }
+@keyframes pulse-dot { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.2); } }
+.account-btn { border: 1px solid var(--gray-600); padding: 0.25rem 0.75rem; border-radius: 100px; transition: all 0.3s; }
+.account-btn:hover { border-color: var(--green); box-shadow: 0 0 15px var(--green-glow); }
+@media (max-width: 768px) { .top-bar { display: none; } }
+
+/* Header */
+.header {
+  position: fixed; top: 40px; left: 0; right: 0; height: 80px;
+  background: transparent; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; transition: all 0.5s var(--expo);
+}
+.header.scrolled { top: 0; height: 64px; background: rgba(10,22,40,0.95); backdrop-filter: blur(20px); box-shadow: 0 4px 30px rgba(0,0,0,0.2); }
+.header.scrolled .nav-link { color: var(--white); }
+.logo { display: flex; align-items: center; gap: 0.75rem; }
+.logo img { height: 40px; width: auto; object-fit: contain; filter: brightness(0) invert(1); transition: filter 0.5s; }
+.logo-text { font-size: 1.5rem; font-weight: 700; color: var(--white); letter-spacing: -0.5px; }
+.nav { display: flex; align-items: center; gap: 2.5rem; }
+.nav-link { color: var(--white); text-decoration: none; font-size: 0.875rem; font-weight: 500; position: relative; padding: 0.5rem 0; transition: color 0.3s; }
+.nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--green); transition: width 0.4s var(--expo); }
+.nav-link:hover::after { width: 100%; }
+.nav-link:hover { color: var(--green-light); }
+.dropdown { position: relative; }
+.dropdown-toggle { display: flex; align-items: center; gap: 0.3rem; cursor: pointer; }
+.dropdown-toggle i { font-size: 0.7rem; transition: transform 0.3s; }
+.dropdown:hover .dropdown-toggle i { transform: rotate(180deg); }
+.dropdown-menu {
+  position: absolute; top: calc(100% + 0.5rem); left: 50%;
+  transform: translateX(-50%) translateY(10px); background: var(--white);
+  border-radius: 12px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  padding: 1.5rem; min-width: 220px; opacity: 0; visibility: hidden;
+  transition: all 0.4s var(--expo); border: 1px solid var(--gray-200);
+}
+.dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.dropdown-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; color: var(--gray-800); text-decoration: none; font-size: 0.85rem; font-weight: 500; border-bottom: 1px solid var(--gray-100); transition: all 0.3s; }
+.dropdown-item:last-child { border-bottom: none; }
+.dropdown-item:hover { color: var(--green); padding-left: 0.5rem; }
+.dropdown-item i { color: var(--green); font-size: 0.9rem; width: 20px; }
+
+/* Mega Menu */
+.mega-menu {
+  position: absolute; top: calc(100% + 0.5rem); left: 50%;
+  transform: translateX(-50%) translateY(10px); background: var(--white);
+  border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  padding: 2rem; width: 800px; opacity: 0; visibility: hidden;
+  transition: all 0.4s var(--expo); border: 1px solid var(--gray-200);
+}
+.dropdown:hover .mega-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.mega-grid { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; }
+.mega-sidebar { border-right: 1px solid var(--gray-200); padding-right: 1.5rem; }
+.mega-sidebar h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-400); margin-bottom: 1rem; }
+.mega-cat { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; font-size: 0.8rem; color: var(--gray-600); cursor: pointer; transition: all 0.3s; border-radius: 6px; padding-left: 0.5rem; margin-left: -0.5rem; }
+.mega-cat:hover, .mega-cat.active { background: var(--gray-100); color: var(--green); }
+.mega-cat i { width: 18px; }
+.mega-content { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.mega-col h5 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-400); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem; }
+.mega-col h5 .badge { display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
+.badge-comptia { background: var(--comptia); }
+.badge-pecb { background: var(--pecb); }
+.badge-isaca { background: var(--isaca); }
+.badge-sace { background: var(--sace); }
+.mega-link { display: block; padding: 0.35rem 0; color: var(--gray-600); text-decoration: none; font-size: 0.8rem; transition: all 0.3s; }
+.mega-link:hover { color: var(--green); padding-left: 0.25rem; }
+.mega-footer { grid-column: 1 / -1; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--gray-200); display: flex; gap: 1.5rem; }
+.mega-footer a { font-size: 0.8rem; color: var(--green); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; transition: gap 0.3s; }
+.mega-footer a:hover { gap: 0.7rem; }
+
+.cta-btn {
+  background: var(--green); color: var(--white); padding: 0.6rem 1.5rem;
+  border-radius: 100px; text-decoration: none; font-size: 0.875rem;
+  font-weight: 600; transition: all 0.4s var(--expo); border: none;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.cta-btn:hover { background: var(--green-light); box-shadow: 0 10px 40px var(--green-glow); transform: translateY(-2px); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1002; }
+.hamburger span { width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+@media (max-width: 1024px) { .hamburger { display: flex; } .nav { display: none; } .header { padding: 0 1.5rem; } }
+
+/* ===== HERO SLIDER ===== */
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 85vh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--navy);
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  display: flex;
+  align-items: center;
+  padding: 140px 3rem 80px;
+}
+.hero-slide.active { opacity: 1; }
+.hero-slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.35);
+  transform: scale(1.05);
+  transition: transform 8s ease-out;
+}
+.hero-slide.active .hero-slide-bg { transform: scale(1); }
+.hero-slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(10,22,40,0.95) 0%, rgba(10,22,40,0.7) 50%, rgba(13,138,94,0.15) 100%);
+  z-index: 1;
+}
+.hero-slide-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+.hero-slide-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(13,138,94,0.2);
+  border: 1px solid rgba(13,138,94,0.4);
+  color: var(--green-light);
+  padding: 0.5rem 1.25rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s var(--expo) both;
+}
+.hero-slide h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s 0.1s var(--expo) both;
+}
+.hero-slide h1 span { color: var(--green-light); font-weight: 800; }
+.hero-slide p {
+  font-size: 1.125rem;
+  color: var(--gray-400);
+  max-width: 550px;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s 0.2s var(--expo) both;
+}
+.hero-slide-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.3s var(--expo) both;
+}
+.hero-btn-outline {
+  background: transparent;
+  color: var(--white);
+  padding: 0.75rem 2rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.3);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.4s var(--expo);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hero-btn-outline:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
+
+/* Slider Controls */
+.slider-dots {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+.slider-dot {
+  width: 40px;
+  height: 4px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.slider-dot.active { background: var(--green); }
+.slider-dot::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: var(--green-light);
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+.slider-dot.active::after { animation: dotProgress 5s linear forwards; }
+@keyframes dotProgress { from { width: 0; } to { width: 100%; } }
+
+.slider-arrows {
+  position: absolute;
+  bottom: 30px;
+  right: 3rem;
+  display: flex;
+  gap: 0.75rem;
+  z-index: 10;
+}
+.slider-arrow {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.05);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+.slider-arrow:hover { background: var(--green); border-color: var(--green); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== CURRENCY SELECTOR ===== */
+.currency-bar {
+  background: var(--navy-lighter);
+  padding: 0.75rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.currency-bar-label { color: var(--gray-400); font-size: 0.8rem; }
+.currency-option {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gray-400);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Open Sans', sans-serif;
+}
+.currency-option:hover { color: var(--white); }
+.currency-option.active { 
+  border-color: var(--green); 
+  background: rgba(13,138,94,0.15);
+  color: var(--green-light);
+}
+.currency-flag { width: 18px; height: 12px; border-radius: 2px; display: inline-block; }
+.flag-za { background: linear-gradient(135deg, var(--flag-za-green) 40%, var(--flag-za-gold) 40%, var(--flag-za-gold) 60%, var(--flag-za-green) 60%); position: relative; }
+.flag-za::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 35%; background: linear-gradient(to bottom, var(--flag-za-red) 33%, var(--flag-za-gold) 33%, var(--flag-za-gold) 66%, var(--flag-za-blue) 66%); }
+.flag-us { background: linear-gradient(to bottom, var(--flag-us-red) 0%, var(--flag-us-red) 7.7%, var(--white) 7.7%, var(--white) 15.4%, var(--flag-us-red) 15.4%, var(--flag-us-red) 23.1%, var(--white) 23.1%, var(--white) 30.8%, var(--flag-us-red) 30.8%, var(--flag-us-red) 38.5%, var(--white) 38.5%, var(--white) 46.2%, var(--flag-us-red) 46.2%, var(--flag-us-red) 53.9%, var(--white) 53.9%, var(--white) 61.6%, var(--flag-us-red) 61.6%, var(--flag-us-red) 69.3%, var(--white) 69.3%, var(--white) 77%, var(--flag-us-red) 77%, var(--flag-us-red) 84.7%, var(--white) 84.7%, var(--white) 92.4%, var(--flag-us-red) 92.4%); position: relative; }
+.flag-us::after { content: ''; position: absolute; left: 0; top: 0; width: 40%; height: 53.9%; background: var(--flag-us-blue); }
+.flag-eu { background: var(--flag-eu-blue); position: relative; display: flex; align-items: center; justify-content: center; }
+.flag-eu::after { content: '★'; color: var(--flag-eu-gold); font-size: 6px; position: absolute; }
+.flag-cn { background: var(--flag-cn-red); position: relative; }
+.flag-cn::after { content: '★'; color: var(--flag-cn-gold); font-size: 8px; position: absolute; left: 3px; top: 2px; }
+
+/* ===== FILTER BAR ===== */
+.filter-bar {
+  position: sticky;
+  top: 64px;
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  z-index: 100;
+  padding: 1.25rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.filter-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.filter-pill {
+  padding: 0.5rem 1.25rem;
+  border-radius: 100px;
+  border: 1px solid var(--gray-200);
+  background: var(--white);
+  color: var(--gray-600);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s var(--expo);
+  font-family: 'Open Sans', sans-serif;
+}
+.filter-pill:hover { border-color: var(--green); color: var(--green); }
+.filter-pill.active { background: var(--green); color: var(--white); border-color: var(--green); box-shadow: 0 4px 15px var(--green-glow); }
+.search-box { position: relative; min-width: 280px; }
+.search-box input {
+  width: 100%; padding: 0.6rem 1rem 0.6rem 2.5rem;
+  border: 1px solid var(--gray-200); border-radius: 100px;
+  font-size: 0.875rem; font-family: 'Open Sans', sans-serif;
+  transition: all 0.3s; outline: none;
+}
+.search-box input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(13,138,94,0.1); }
+.search-box i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--gray-400); font-size: 0.9rem; }
+@media (max-width: 768px) { .filter-bar { padding: 1rem 1.5rem; top: 64px; } .search-box { min-width: 100%; order: -1; } .currency-bar { padding: 0.75rem 1.5rem; justify-content: center; } }
+
+/* ===== COURSE GRID ===== */
+.courses-section { padding: 4rem 3rem; max-width: 1400px; margin: 0 auto; }
+.vendor-section { margin-bottom: 5rem; scroll-margin-top: 140px; }
+.vendor-header {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 2.5rem; padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--gray-100);
+}
+.vendor-header h2 { font-size: 1.5rem; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 0.75rem; }
+.vendor-header .vendor-dot { width: 12px; height: 12px; border-radius: 50%; }
+.vendor-header p { color: var(--gray-600); font-size: 0.9rem; margin-left: auto; }
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; }
+
+/* ===== COURSE CARD ===== */
+.course-card {
+  background: var(--white); border: 1px solid var(--gray-200);
+  border-radius: 16px; padding: 1.75rem;
+  transition: all 0.5s var(--expo);
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.course-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: var(--green);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s var(--expo);
+}
+.course-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+  border-color: transparent;
+}
+.course-card:hover::before { transform: scaleX(1); }
+.course-card.hidden { display: none; }
+
+.course-vendor {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.3rem 0.8rem; border-radius: 100px;
+  font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 1rem; width: fit-content;
+}
+.vendor-comptia { background: rgba(196,18,48,0.1); color: var(--comptia); }
+.vendor-pecb { background: rgba(0,86,179,0.1); color: var(--pecb); }
+.vendor-isaca { background: rgba(74,20,140,0.1); color: var(--isaca); }
+.vendor-sace { background: rgba(217,119,6,0.1); color: var(--sace); }
+
+.course-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; line-height: 1.3; }
+.course-card .course-desc { font-size: 0.875rem; color: var(--gray-600); margin-bottom: 1.25rem; flex-grow: 1; }
+.course-meta { display: flex; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.course-meta span { display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: var(--gray-600); }
+.course-meta i { color: var(--green); font-size: 0.8rem; }
+.course-level { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; }
+.level-beginner { background: #dcfce7; color: #166534; }
+.level-intermediate { background: #fef9c3; color: #854d0e; }
+.level-advanced { background: #fee2e2; color: #991b1b; }
+
+.course-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 1rem; border-top: 1px solid var(--gray-100);
+}
+.course-price-wrapper { display: flex; flex-direction: column; }
+.course-price { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+.course-price-alt { font-size: 0.7rem; color: var(--gray-400); font-weight: 500; }
+.course-btn {
+  padding: 0.5rem 1.25rem; border-radius: 100px;
+  font-size: 0.8rem; font-weight: 600; text-decoration: none;
+  transition: all 0.3s; border: none; cursor: pointer;
+  font-family: 'Open Sans', sans-serif;
+}
+.btn-primary { background: var(--green); color: var(--white); }
+.btn-primary:hover { background: var(--green-light); box-shadow: 0 4px 15px var(--green-glow); }
+.btn-outline { background: transparent; color: var(--green); border: 1px solid var(--green); }
+.btn-outline:hover { background: var(--green); color: var(--white); }
+
+/* ===== WHY TRAIN WITH US ===== */
+.why-section {
+  background: var(--navy); padding: 6rem 3rem;
+  position: relative; overflow: hidden;
+}
+.why-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(13,138,94,0.2) 0%, transparent 60%);
+}
+.why-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; }
+.why-header { text-align: center; margin-bottom: 4rem; }
+.why-header h2 { font-size: 2.5rem; font-weight: 700; color: var(--white); margin-bottom: 1rem; }
+.why-header p { color: var(--gray-400); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+.why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.why-card {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 2rem; transition: all 0.5s var(--expo);
+}
+.why-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(13,138,94,0.3); transform: translateY(-5px); }
+.why-card .num { font-size: 3rem; font-weight: 800; color: var(--green); opacity: 0.3; line-height: 1; margin-bottom: 1rem; }
+.why-card h4 { color: var(--white); font-size: 1.1rem; margin-bottom: 0.5rem; }
+.why-card p { color: var(--gray-400); font-size: 0.875rem; }
+
+/* Infographic Stats Row */
+.why-stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  margin-top: 4rem; padding-top: 4rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.why-stat-item { text-align: center; }
+.why-stat-item h3 { font-size: 2.5rem; font-weight: 800; color: var(--green-light); margin-bottom: 0.25rem; }
+.why-stat-item p { color: var(--gray-400); font-size: 0.85rem; }
+
+/* ===== CAREER PATHWAYS ===== */
+.pathways-section { padding: 6rem 3rem; background: var(--off-white); }
+.pathways-content { max-width: 1200px; margin: 0 auto; }
+.pathways-header { text-align: center; margin-bottom: 4rem; }
+.pathways-header h2 { font-size: 2.5rem; font-weight: 700; color: var(--navy); margin-bottom: 1rem; }
+.pathways-header p { color: var(--gray-600); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+.pathway-timeline {
+  position: relative;
+  padding: 2rem 0;
+}
+.pathway-timeline::before {
+  content: ''; position: absolute;
+  left: 50%; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(to bottom, var(--green), var(--navy));
+  transform: translateX(-50%);
+}
+.pathway-step {
+  display: grid; grid-template-columns: 1fr 60px 1fr;
+  gap: 2rem; margin-bottom: 3rem;
+  align-items: center;
+}
+.pathway-step:last-child { margin-bottom: 0; }
+.pathway-step:nth-child(even) .pathway-info { grid-column: 3; }
+.pathway-step:nth-child(even) .pathway-icon-wrap { grid-column: 2; }
+.pathway-step:nth-child(even) .pathway-spacer { grid-column: 1; }
+.pathway-step:nth-child(odd) .pathway-info { grid-column: 1; text-align: right; }
+.pathway-step:nth-child(odd) .pathway-icon-wrap { grid-column: 2; }
+.pathway-step:nth-child(odd) .pathway-spacer { grid-column: 3; }
+
+.pathway-icon-wrap {
+  width: 60px; height: 60px;
+  background: var(--green); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white); font-size: 1.25rem;
+  box-shadow: 0 0 30px var(--green-glow);
+  z-index: 2; position: relative;
+}
+.pathway-info h4 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+.pathway-info p { color: var(--gray-600); font-size: 0.9rem; }
+.pathway-info .pathway-certs { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; justify-content: flex-end; }
+.pathway-step:nth-child(even) .pathway-info .pathway-certs { justify-content: flex-start; }
+.pathway-cert-tag {
+  padding: 0.25rem 0.75rem; border-radius: 100px;
+  font-size: 0.7rem; font-weight: 600;
+  background: var(--gray-100); color: var(--gray-600);
+}
+
+/* ===== ENGLISH LANGUAGE FOR AFRICA ===== */
+.english-section {
+  padding: 6rem 3rem;
+  background: linear-gradient(135deg, var(--navy) 0%, #0f1f3a 100%);
+  position: relative; overflow: hidden;
+}
+.english-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(222,41,16,0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 20% 50%, rgba(13,138,94,0.1) 0%, transparent 50%);
+}
+.english-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; }
+.english-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem;
+}
+.english-header h2 { font-size: 2.5rem; font-weight: 700; color: var(--white); }
+.english-header h2 span { color: var(--green-light); }
+
+/* Language Toggle */
+.lang-toggle {
+  display: flex; align-items: center; gap: 0.75rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px;
+  padding: 0.35rem;
+}
+.lang-toggle-btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 100px;
+  border: none; background: transparent;
+  color: var(--gray-400); font-size: 0.85rem;
+  font-weight: 600; cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Open Sans', sans-serif;
+}
+.lang-toggle-btn.active { background: var(--green); color: var(--white); }
+.lang-toggle-btn:hover:not(.active) { color: var(--white); }
+
+.english-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3rem; align-items: center;
+}
+.english-text { color: var(--gray-400); }
+.english-text h3 { color: var(--white); font-size: 1.5rem; margin-bottom: 1rem; }
+.english-text p { margin-bottom: 1rem; font-size: 1rem; line-height: 1.7; }
+.english-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+.english-feature {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 1.25rem;
+  transition: all 0.3s;
+}
+.english-feature:hover { border-color: rgba(13,138,94,0.3); background: rgba(255,255,255,0.05); }
+.english-feature i { color: var(--green-light); font-size: 1.25rem; margin-bottom: 0.5rem; }
+.english-feature h5 { color: var(--white); font-size: 0.9rem; margin-bottom: 0.25rem; }
+.english-feature p { color: var(--gray-500); font-size: 0.8rem; margin: 0; }
+
+.english-image {
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+  position: relative;
+}
+.english-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.english-image::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(13,138,94,0.2) 0%, transparent 50%);
+}
+
+/* Chinese text hidden by default */
+[data-lang="zh"] { display: none; }
+body.lang-zh [data-lang="en"] { display: none; }
+body.lang-zh [data-lang="zh"] { display: block; }
+body.lang-zh .english-feature [data-lang="zh"] { display: block; }
+body.lang-zh .english-feature [data-lang="en"] { display: none; }
+
+/* ===== RESOURCE CENTER ===== */
+.resources-section { padding: 6rem 3rem; background: var(--white); }
+.resources-content { max-width: 1200px; margin: 0 auto; }
+.resources-header { text-align: center; margin-bottom: 4rem; }
+.resources-header h2 { font-size: 2.5rem; font-weight: 700; color: var(--navy); margin-bottom: 1rem; }
+.resources-header p { color: var(--gray-600); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+/* Resource Tabs */
+.res-tabs { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap; }
+.res-tab {
+  padding: 0.75rem 1.5rem; border-radius: 100px;
+  border: 1px solid var(--gray-200); background: var(--white);
+  color: var(--gray-600); font-size: 0.875rem; font-weight: 600;
+  cursor: pointer; transition: all 0.3s var(--expo);
+  font-family: 'Open Sans', sans-serif;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.res-tab:hover { border-color: var(--green); color: var(--green); }
+.res-tab.active { background: var(--green); color: var(--white); border-color: var(--green); }
+.res-tab i { font-size: 0.9rem; }
+
+.res-panel { display: none; }
+.res-panel.active { display: block; animation: fadeUp 0.5s var(--expo); }
+
+/* Article Cards */
+.articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.article-card {
+  background: var(--white); border: 1px solid var(--gray-200);
+  border-radius: 16px; overflow: hidden;
+  transition: all 0.5s var(--expo);
+  display: flex; flex-direction: column;
+}
+.article-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -12px rgba(0,0,0,0.12);
+  border-color: transparent;
+}
+.article-source {
+  padding: 0.75rem 1.25rem;
+  background: var(--gray-100);
+  border-bottom: 1px solid var(--gray-200);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.article-source i { color: var(--green); font-size: 0.8rem; }
+.article-source span { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-600); }
+.article-body { padding: 1.25rem; flex-grow: 1; display: flex; flex-direction: column; }
+.article-body h4 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; line-height: 1.4; }
+.article-body p { font-size: 0.85rem; color: var(--gray-600); margin-bottom: 1rem; flex-grow: 1; }
+.article-body a {
+  color: var(--green); text-decoration: none; font-size: 0.85rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 0.4rem; transition: gap 0.3s;
+}
+.article-body a:hover { gap: 0.7rem; }
+.article-tag {
+  display: inline-block; padding: 0.2rem 0.6rem;
+  border-radius: 4px; font-size: 0.65rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 0.75rem; width: fit-content;
+}
+.tag-cyber { background: #fee2e2; color: #991b1b; }
+.tag-ai { background: #dbeafe; color: #1e40af; }
+.tag-cloud { background: #dcfce7; color: #166534; }
+.tag-policy { background: #fef9c3; color: #854d0e; }
+.tag-career { background: #f3e8ff; color: #6b21a8; }
+
+/* Free Courses Grid */
+.free-courses-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.free-course-card {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  border-radius: 16px; padding: 2rem;
+  color: var(--white); text-align: center;
+  transition: all 0.5s var(--expo);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.free-course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  border-color: rgba(13,138,94,0.3);
+}
+.free-course-card .fc-icon {
+  width: 56px; height: 56px; border-radius: 14px;
+  background: rgba(13,138,94,0.2);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem; font-size: 1.5rem; color: var(--green-light);
+}
+.free-course-card h4 { font-size: 1rem; margin-bottom: 0.5rem; }
+.free-course-card p { font-size: 0.8rem; color: var(--gray-400); margin-bottom: 1.25rem; }
+.free-course-card a {
+  color: var(--green-light); text-decoration: none; font-size: 0.8rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+}
+
+/* Career Guidance */
+.career-guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.career-guide-card {
+  background: var(--off-white); border-radius: 16px;
+  padding: 2rem; display: flex; gap: 1.5rem;
+  transition: all 0.4s var(--expo);
+  border: 1px solid transparent;
+}
+.career-guide-card:hover { background: var(--white); border-color: var(--gray-200); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+.cg-icon {
+  width: 56px; height: 56px; min-width: 56px;
+  border-radius: 14px; background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white); font-size: 1.25rem;
+}
+.cg-text h4 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+.cg-text p { font-size: 0.875rem; color: var(--gray-600); margin-bottom: 0.75rem; }
+.cg-text a { color: var(--green); text-decoration: none; font-size: 0.8rem; font-weight: 600; }
+
+/* ===== CTA ===== */
+.cta-section { padding: 6rem 3rem; background: var(--off-white); }
+.cta-card {
+  max-width: 900px; margin: 0 auto;
+  background: var(--navy); border-radius: 24px;
+  padding: 4rem; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(13,138,94,0.2) 0%, transparent 70%);
+  animation: pulse-glow 4s infinite ease-in-out;
+}
+@keyframes pulse-glow { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+.cta-card h2 { font-size: 2.5rem; font-weight: 700; color: var(--white); margin-bottom: 1rem; position: relative; z-index: 2; }
+.cta-card p { color: var(--gray-400); font-size: 1.1rem; margin-bottom: 2rem; position: relative; z-index: 2; max-width: 500px; margin-left: auto; margin-right: auto; }
+.cta-buttons { display: flex; gap: 1rem; justify-content: center; position: relative; z-index: 2; flex-wrap: wrap; }
+.cta-btn-large { padding: 1rem 2.5rem; font-size: 1rem; }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--navy); border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 4rem 3rem 2rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 3rem; max-width: 1200px; margin: 0 auto 3rem;
+}
+.footer-brand p { color: var(--gray-400); font-size: 0.9rem; margin-top: 1rem; line-height: 1.7; }
+.footer-brand .bee-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  margin-top: 1rem; padding: 0.4rem 1rem;
+  background: rgba(13,138,94,0.15); border: 1px solid rgba(13,138,94,0.3);
+  border-radius: 100px; font-size: 0.75rem; color: var(--green-light); font-weight: 600;
+}
+.footer-col h4 { color: var(--white); font-size: 0.9rem; font-weight: 600; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.footer-col a { display: block; color: var(--gray-400); text-decoration: none; font-size: 0.875rem; padding: 0.4rem 0; transition: color 0.3s; }
+.footer-col a:hover { color: var(--green-light); }
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto;
+  padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-bottom p { color: var(--gray-600); font-size: 0.8rem; }
+.footer-social { display: flex; gap: 1rem; }
+.footer-social a {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray-400); text-decoration: none; transition: all 0.3s;
+}
+.footer-social a:hover { background: var(--green); border-color: var(--green); color: var(--white); transform: translateY(-3px); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .mega-menu { width: 90vw; left: 5vw; transform: translateY(10px); }
+  .dropdown:hover .mega-menu { transform: translateY(0); }
+  .mega-grid { grid-template-columns: 1fr; }
+  .mega-sidebar { border-right: none; border-bottom: 1px solid var(--gray-200); padding-right: 0; padding-bottom: 1rem; }
+  .mega-content { grid-template-columns: repeat(2, 1fr); }
+  .course-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-stats-row { grid-template-columns: repeat(2, 1fr); }
+  .articles-grid { grid-template-columns: repeat(2, 1fr); }
+  .free-courses-grid { grid-template-columns: repeat(2, 1fr); }
+  .english-grid { grid-template-columns: 1fr; }
+  .pathway-timeline::before { left: 30px; }
+  .pathway-step { grid-template-columns: 60px 1fr !important; gap: 1.5rem; }
+  .pathway-step .pathway-info { grid-column: 2 !important; text-align: left !important; }
+  .pathway-step .pathway-icon-wrap { grid-column: 1 !important; }
+  .pathway-step .pathway-spacer { display: none; }
+  .pathway-info .pathway-certs { justify-content: flex-start !important; }
+}
+@media (max-width: 768px) {
+  .hero-slider { height: auto; min-height: 500px; }
+  .hero-slide { padding: 120px 1.5rem 80px; }
+  .courses-section { padding: 3rem 1.5rem; }
+  .why-section { padding: 4rem 1.5rem; }
+  .why-grid { grid-template-columns: 1fr; }
+  .why-stats-row { grid-template-columns: 1fr 1fr; }
+  .pathways-section { padding: 4rem 1.5rem; }
+  .english-section { padding: 4rem 1.5rem; }
+  .resources-section { padding: 4rem 1.5rem; }
+  .articles-grid { grid-template-columns: 1fr; }
+  .free-courses-grid { grid-template-columns: 1fr; }
+  .career-guide-grid { grid-template-columns: 1fr; }
+  .cta-section { padding: 4rem 1.5rem; }
+  .cta-card { padding: 2.5rem 1.5rem; }
+  .cta-card h2 { font-size: 1.75rem; }
+  .footer { padding: 3rem 1.5rem 1.5rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .mega-content { grid-template-columns: 1fr; }
+  .slider-arrows { right: 1.5rem; }
+  .english-features { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .why-stats-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress">
+  <div class="scroll-progress-bar" id="progressBar"></div>
+  <div class="scroll-progress-dot" id="progressDot">
+    <img src="image.png" alt="Ivy" onerror="this.style.display='none'">
+  </div>
+</div>
+
+<!-- Top Bar -->
+<div class="top-bar" id="topBar">
+  <div class="top-bar-left">
+    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+    <div class="top-bar-divider"></div>
+    <a href="/careers"><span class="live-dot"></span> Join Our Team</a>
+    <a href="/news">News & Blog</a>
+  </div>
+  <div class="top-bar-right">
+    <a href="#" class="account-btn"><i class="far fa-user"></i> Account</a>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <a href="index.html" class="logo">
+    <img src="logo.png" alt="Ivy Africa" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <span class="logo-text" style="display:none">Ivy Africa</span>
+  </a>
+  <nav class="nav">
+    <div class="dropdown">
+      <a class="nav-link dropdown-toggle">Training <i class="fas fa-chevron-down"></i></a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div class="mega-sidebar">
+            <h4>Categories</h4>
+            <div class="mega-cat active"><i class="fas fa-shield-alt"></i> Cybersecurity</div>
+            <div class="mega-cat"><i class="fas fa-cloud"></i> Cloud & Infra</div>
+            <div class="mega-cat"><i class="fas fa-database"></i> Data Protection</div>
+            <div class="mega-cat"><i class="fas fa-balance-scale"></i> Risk & Compliance</div>
+            <div class="mega-cat"><i class="fas fa-business-time"></i> Business Continuity</div>
+            <div class="mega-cat"><i class="fas fa-robot"></i> AI & Emerging Tech</div>
+            <div class="mega-cat"><i class="fas fa-laptop"></i> eLearning</div>
+          </div>
+          <div class="mega-content">
+            <div class="mega-col">
+              <h5><span class="badge badge-comptia"></span> CompTIA</h5>
+              <a class="mega-link" href="comptia-a-plus.html">A+ (Core 1 & 2)</a>
+              <a class="mega-link" href="comptia-network-plus.html">Network+</a>
+              <a class="mega-link" href="comptia-security-plus.html">Security+</a>
+              <a class="mega-link" href="comptia-cloud-plus.html">Cloud+</a>
+              <a class="mega-link" href="comptia-cysa-plus.html">CySA+</a>
+              <a class="mega-link" href="comptia-pentest-plus.html">PenTest+</a>
+              <a class="mega-link" href="comptia-casp-plus.html">CASP+</a>
+              <a class="mega-link" href="comptia-linux-plus.html">Linux+</a>
+            </div>
+            <div class="mega-col">
+              <h5><span class="badge badge-pecb"></span> PECB</h5>
+              <a class="mega-link" href="pecb-iso-27001.html">ISO 27001 Lead Auditor</a>
+              <a class="mega-link" href="pecb-iso-27001-implementer.html">ISO 27001 Lead Implementer</a>
+              <a class="mega-link" href="pecb-iso-27002.html">ISO 27002 Manager</a>
+              <a class="mega-link" href="pecb-iso-27005.html">ISO 27005 Risk Manager</a>
+              <a class="mega-link" href="pecb-iso-27035.html">ISO 27035 Incident Manager</a>
+              <a class="mega-link" href="pecb-iso-27400.html">ISO 27400 Privacy</a>
+              <a class="mega-link" href="pecb-ciso.html">CISO Training</a>
+            </div>
+            <div class="mega-col">
+              <h5><span class="badge badge-isaca"></span> ISACA</h5>
+              <a class="mega-link" href="isaca-cism.html">CISM</a>
+              <a class="mega-link" href="isaca-cisa.html">CISA</a>
+              <a class="mega-link" href="isaca-crisc.html">CRISC</a>
+              <a class="mega-link" href="isaca-cgeit.html">CGEIT</a>
+              <a class="mega-link" href="isaca-cdpse.html">CDPSE</a>
+              <a class="mega-link" href="isaca-csx.html">CSX Fundamentals</a>
+            </div>
+            <div class="mega-col">
+              <h5><span class="badge badge-sace"></span> SACE Aligned</h5>
+              <a class="mega-link" href="sace-ict-integration.html">ICT Integration</a>
+              <a class="mega-link" href="sace-digital-literacy.html">Digital Literacy</a>
+              <a class="mega-link" href="sace-coding-robotics.html">Coding & Robotics</a>
+              <a class="mega-link" href="sace-educator-development.html">Educator Development</a>
+            </div>
+            <div class="mega-footer">
+              <a href="training-calendar.html"><i class="far fa-calendar"></i> Training Calendar</a>
+              <a href="exam-registration.html"><i class="fas fa-clipboard-check"></i> Exam Registration</a>
+              <a href="download-catalog.html"><i class="fas fa-download"></i> Download Catalog</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a class="nav-link dropdown-toggle">Technology <i class="fas fa-chevron-down"></i></a>
+      <div class="mega-menu" style="width:700px">
+        <div class="mega-content" style="grid-template-columns:repeat(4,1fr)">
+          <div class="mega-col">
+            <h5>Hardware</h5>
+            <a class="mega-link" href="#">PCs & Workstations</a>
+            <a class="mega-link" href="#">Laptops</a>
+            <a class="mega-link" href="#">Servers</a>
+            <a class="mega-link" href="#">Networking</a>
+          </div>
+          <div class="mega-col">
+            <h5>Software & Cloud</h5>
+            <a class="mega-link" href="#">Microsoft 365</a>
+            <a class="mega-link" href="#">VMware</a>
+            <a class="mega-link" href="#">Cloud Solutions</a>
+            <a class="mega-link" href="#">Backup & Recovery</a>
+          </div>
+          <div class="mega-col">
+            <h5>Security</h5>
+            <a class="mega-link" href="#">Endpoint Security</a>
+            <a class="mega-link" href="#">Firewall & Network</a>
+            <a class="mega-link" href="#">SIEM</a>
+            <a class="mega-link" href="#">Compliance</a>
+          </div>
+          <div class="mega-col">
+            <h5>Services</h5>
+            <a class="mega-link" href="#">Managed IT</a>
+            <a class="mega-link" href="#">Cloud Migration</a>
+            <a class="mega-link" href="#">Support</a>
+            <a class="mega-link" href="#">Consulting</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a class="nav-link dropdown-toggle">Education <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown-menu" style="min-width:260px">
+        <a class="dropdown-item" href="#"><i class="fas fa-school"></i> K12 Schools</a>
+        <a class="dropdown-item" href="#"><i class="fas fa-graduation-cap"></i> TVET Colleges</a>
+        <a class="dropdown-item" href="#"><i class="fas fa-university"></i> Higher Education</a>
+        <a class="dropdown-item" href="#"><i class="fas fa-briefcase"></i> Corporate Training</a>
+      </div>
+    </div>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link" href="contact.html">Contact</a>
+    <a href="contact.html" class="cta-btn">Get in Touch</a>
+  </nav>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</header>
+
+<!-- HERO SLIDER -->
+<section class="hero-slider" id="heroSlider">
+  <!-- Slide 1: Self-Paced -->
+  <div class="hero-slide active">
+    <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80')"></div>
+    <div class="hero-slide-content">
+      <div class="hero-slide-badge"><i class="fas fa-laptop"></i> Self-Paced Learning</div>
+      <h1>Learn at Your <span>Own Pace</span></h1>
+      <p>Flexible, self-paced certification courses designed for working professionals. Study when it suits you — mornings, evenings, or weekends — and advance your career without putting life on hold.</p>
+      <div class="hero-slide-buttons">
+        <a href="#courses" class="cta-btn">Explore Self-Paced Courses</a>
+        <a href="#" class="hero-btn-outline"><i class="fas fa-play-circle"></i> Watch How It Works</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2: Bundle Courses -->
+  <div class="hero-slide">
+    <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80')"></div>
+    <div class="hero-slide-content">
+      <div class="hero-slide-badge"><i class="fas fa-layer-group"></i> Bundle & Save</div>
+      <h1>Certification <span>Bundles</span> — Up to 30% Off</h1>
+      <p>Stack your skills and save. Our curated certification bundles combine complementary courses at a fraction of the cost. From Cybersecurity Specialist to Cloud Architect — build your path.</p>
+      <div class="hero-slide-buttons">
+        <a href="#" class="cta-btn">View Bundle Offers</a>
+        <a href="#" class="hero-btn-outline">Calculate Your Savings</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Career Transformation -->
+  <div class="hero-slide">
+    <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920&q=80')"></div>
+    <div class="hero-slide-content">
+      <div class="hero-slide-badge"><i class="fas fa-rocket"></i> Career Transformation</div>
+      <h1>Transform Your Career in <span>90 Days</span></h1>
+      <p>From school leaver to cybersecurity professional, from admin clerk to cloud engineer. Our intensive bootcamps and certification fast-tracks are designed for rapid career acceleration.</p>
+      <div class="hero-slide-buttons">
+        <a href="#" class="cta-btn">Start Your Transformation</a>
+        <a href="#" class="hero-btn-outline">Read Success Stories</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slider Controls -->
+  <div class="slider-dots">
+    <div class="slider-dot active" data-slide="0"></div>
+    <div class="slider-dot" data-slide="1"></div>
+    <div class="slider-dot" data-slide="2"></div>
+  </div>
+  <div class="slider-arrows">
+    <div class="slider-arrow" id="prevSlide"><i class="fas fa-chevron-left"></i></div>
+    <div class="slider-arrow" id="nextSlide"><i class="fas fa-chevron-right"></i></div>
+  </div>
+</section>
+
+<!-- CURRENCY BAR -->
+<div class="currency-bar">
+  <span class="currency-bar-label"><i class="fas fa-globe" style="margin-right:0.5rem"></i> Display prices in:</span>
+  <button class="currency-option active" data-currency="ZAR" data-rate="1">
+    <span class="currency-flag flag-za"></span> ZAR
+  </button>
+  <button class="currency-option" data-currency="USD" data-rate="0.0603">
+    <span class="currency-flag flag-us"></span> USD
+  </button>
+  <button class="currency-option" data-currency="EUR" data-rate="0.0521">
+    <span class="currency-flag flag-eu"></span> EUR
+  </button>
+  <button class="currency-option" data-currency="CNY" data-rate="0.407">
+    <span class="currency-flag flag-cn"></span> CNY
+  </button>
+  <span style="display:flex;align-items:center;gap:0.5rem;margin-left:1rem;color:var(--gray-400);font-size:0.8rem;"><span style="font-size:1.2rem;">🇿🇦</span> Proudly South African — BEE Level 1</span>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="filterBar">
+  <div class="filter-pills">
+    <button class="filter-pill active" data-filter="all">All Courses</button>
+    <button class="filter-pill" data-filter="comptia">CompTIA</button>
+    <button class="filter-pill" data-filter="pecb">PECB</button>
+    <button class="filter-pill" data-filter="isaca">ISACA</button>
+    <button class="filter-pill" data-filter="sace">SACE Aligned</button>
+  </div>
+  <div class="search-box">
+    <i class="fas fa-search"></i>
+    <input type="text" id="searchInput" placeholder="Search courses, certifications...">
+  </div>
+</div>
+
+<!-- COURSES SECTION -->
+<section class="courses-section" id="courses">
+
+<!-- CompTIA -->
+<div class="vendor-section" id="comptia">
+  <div class="vendor-header">
+    <h2><span class="vendor-dot" style="background:var(--comptia)"></span> CompTIA</h2>
+    <p>Industry-recognized IT certifications from entry-level to expert</p>
+  </div>
+  <div class="course-grid">
+    <div class="course-card" data-vendor="comptia" data-price="8500">
+      <span class="course-vendor vendor-comptia"><i class="fas fa-certificate"></i> CompTIA</span>
+      <h3>CompTIA A+ (Core 1 & 2)</h3>
+      <p class="course-desc">The essential certification for IT technicians. Covers hardware, networking, mobile devices, virtualization, cloud computing, and troubleshooting.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Entry</span>
+        <span class="course-level level-beginner">Beginner</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="8500" data-usd="513" data-eur="443" data-cny="3460">R8,500</span>
+          <span class="course-price-alt">Self-paced available</span>
+        </div>
+        <a href="comptia-a-plus.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="comptia" data-price="9500">
+      <span class="course-vendor vendor-comptia"><i class="fas fa-certificate"></i> CompTIA</span>
+      <h3>CompTIA Network+</h3>
+      <p class="course-desc">Master network infrastructure, operations, security, and troubleshooting. The gold standard for networking professionals.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Intermediate</span>
+        <span class="course-level level-intermediate">Intermediate</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="9500" data-usd="573" data-eur="495" data-cny="3867">R9,500</span>
+          <span class="course-price-alt">Bundle: A+ + Network+ = R15,500</span>
+        </div>
+        <a href="comptia-network-plus.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="comptia" data-price="10500">
+      <span class="course-vendor vendor-comptia"><i class="fas fa-certificate"></i> CompTIA</span>
+      <h3>CompTIA Security+</h3>
+      <p class="course-desc">Foundational cybersecurity skills covering threats, attacks, vulnerabilities, architecture, risk management, and cryptography.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Intermediate</span>
+        <span class="course-level level-intermediate">Intermediate</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="10500" data-usd="633" data-eur="547" data-cny="4274">R10,500</span>
+          <span class="course-price-alt">Cybersecurity Bundle available</span>
+        </div>
+        <a href="comptia-security-plus.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="comptia" data-price="11000">
+      <span class="course-vendor vendor-comptia"><i class="fas fa-certificate"></i> CompTIA</span>
+      <h3>CompTIA Cloud+</h3>
+      <p class="course-desc">Cloud architecture, deployment, operations, and troubleshooting across multi-vendor platforms. Vendor-neutral cloud expertise.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Intermediate</span>
+        <span class="course-level level-intermediate">Intermediate</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="11000" data-usd="663" data-eur="573" data-cny="4477">R11,000</span>
+          <span class="course-price-alt">Cloud Bundle available</span>
+        </div>
+        <a href="comptia-cloud-plus.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="comptia" data-price="12500">
+      <span class="course-vendor vendor-comptia"><i class="fas fa-certificate"></i> CompTIA</span>
+      <h3>CompTIA CySA+</h3>
+      <p class="course-desc">Cybersecurity analyst certification focusing on threat detection, analysis, and response using behavioral analytics and data.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Advanced</span>
+        <span class="course-level level-advanced">Advanced</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="12500" data-usd="754" data-eur="651" data-cny="5088">R12,500</span>
+          <span class="course-price-alt">Part of Security Expert Bundle</span>
+        </div>
+        <a href="comptia-cysa-plus.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="comptia" data-price="13500">
+      <span class="course-vendor vendor-comptia"><i class="fas fa-certificate"></i> CompTIA</span>
+      <h3>CompTIA PenTest+</h3>
+      <p class="course-desc">Hands-on penetration testing and vulnerability management. Covers planning, scoping, information gathering, and reporting.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Advanced</span>
+        <span class="course-level level-advanced">Advanced</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="13500" data-usd="814" data-eur="703" data-cny="5495">R13,500</span>
+          <span class="course-price-alt">Part of Security Expert Bundle</span>
+        </div>
+        <a href="comptia-pentest-plus.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="comptia" data-price="15000">
+      <span class="course-vendor vendor-comptia"><i class="fas fa-certificate"></i> CompTIA</span>
+      <h3>CompTIA CASP+</h3>
+      <p class="course-desc">Advanced security practitioner certification for architects and senior security engineers. Enterprise security integration.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Expert</span>
+        <span class="course-level level-advanced">Advanced</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="15000" data-usd="905" data-eur="782" data-cny="6105">R15,000</span>
+          <span class="course-price-alt">Senior Security Bundle available</span>
+        </div>
+        <a href="comptia-casp-plus.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="comptia" data-price="10000">
+      <span class="course-vendor vendor-comptia"><i class="fas fa-certificate"></i> CompTIA</span>
+      <h3>CompTIA Linux+</h3>
+      <p class="course-desc">Comprehensive Linux administration covering system configuration, command line, scripting, security, and troubleshooting.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Intermediate</span>
+        <span class="course-level level-intermediate">Intermediate</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="10000" data-usd="603" data-eur="521" data-cny="4070">R10,000</span>
+          <span class="course-price-alt">Infrastructure Bundle available</span>
+        </div>
+        <a href="comptia-linux-plus.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PECB -->
+<div class="vendor-section" id="pecb">
+  <div class="vendor-header">
+    <h2><span class="vendor-dot" style="background:var(--pecb)"></span> PECB</h2>
+    <p>ISO-standard certifications in information security, privacy, and business continuity</p>
+  </div>
+  <div class="course-grid">
+    <div class="course-card" data-vendor="pecb" data-price="18500">
+      <span class="course-vendor vendor-pecb"><i class="fas fa-certificate"></i> PECB</span>
+      <h3>ISO 27001 Lead Auditor</h3>
+      <p class="course-desc">Master the audit of Information Security Management Systems based on ISO 27001. Plan, conduct, report, and follow up on audits.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Advanced</span>
+        <span class="course-level level-advanced">Advanced</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="18500" data-usd="1116" data-eur="964" data-cny="7530">R18,500</span>
+          <span class="course-price-alt">Exam voucher included</span>
+        </div>
+        <a href="pecb-iso-27001.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="pecb" data-price="18500">
+      <span class="course-vendor vendor-pecb"><i class="fas fa-certificate"></i> PECB</span>
+      <h3>ISO 27001 Lead Implementer</h3>
+      <p class="course-desc">Develop expertise to implement an ISMS based on ISO 27001. Covers planning, risk assessment, controls, and continuous improvement.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Advanced</span>
+        <span class="course-level level-advanced">Advanced</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="18500" data-usd="1116" data-eur="964" data-cny="7530">R18,500</span>
+          <span class="course-price-alt">Exam voucher included</span>
+        </div>
+        <a href="pecb-iso-27001-implementer.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="pecb" data-price="12000">
+      <span class="course-vendor vendor-pecb"><i class="fas fa-certificate"></i> PECB</span>
+      <h3>ISO 27002 Manager</h3>
+      <p class="course-desc">Learn to implement and manage information security controls based on ISO 27002 best practices and guidelines.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 3 Days</span>
+        <span><i class="fas fa-signal"></i> Intermediate</span>
+        <span class="course-level level-intermediate">Intermediate</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="12000" data-usd="724" data-eur="625" data-cny="4884">R12,000</span>
+          <span class="course-price-alt">Self-paced option available</span>
+        </div>
+        <a href="pecb-iso-27002.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="pecb" data-price="12000">
+      <span class="course-vendor vendor-pecb"><i class="fas fa-certificate"></i> PECB</span>
+      <h3>ISO 27005 Risk Manager</h3>
+      <p class="course-desc">Information security risk management based on ISO 27005. Risk assessment, treatment, acceptance, and communication frameworks.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 3 Days</span>
+        <span><i class="fas fa-signal"></i> Intermediate</span>
+        <span class="course-level level-intermediate">Intermediate</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="12000" data-usd="724" data-eur="625" data-cny="4884">R12,000</span>
+          <span class="course-price-alt">Risk Management Bundle available</span>
+        </div>
+        <a href="pecb-iso-27005.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="pecb" data-price="12000">
+      <span class="course-vendor vendor-pecb"><i class="fas fa-certificate"></i> PECB</span>
+      <h3>ISO 27035 Incident Manager</h3>
+      <p class="course-desc">Information security incident management. Preparation, detection, reporting, assessment, response, and lessons learned.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 3 Days</span>
+        <span><i class="fas fa-signal"></i> Intermediate</span>
+        <span class="course-level level-intermediate">Intermediate</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="12000" data-usd="724" data-eur="625" data-cny="4884">R12,000</span>
+          <span class="course-price-alt">Incident Response Bundle available</span>
+        </div>
+        <a href="pecb-iso-27035.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="pecb" data-price="12000">
+      <span class="course-vendor vendor-pecb"><i class="fas fa-certificate"></i> PECB</span>
+      <h3>ISO 27400 Privacy</h3>
+      <p class="course-desc">Privacy information management based on ISO 27400. Personal data protection, consent management, and regulatory compliance.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 3 Days</span>
+        <span><i class="fas fa-signal"></i> Intermediate</span>
+        <span class="course-level level-intermediate">Intermediate</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="12000" data-usd="724" data-eur="625" data-cny="4884">R12,000</span>
+          <span class="course-price-alt">POPIA-aligned curriculum</span>
+        </div>
+        <a href="pecb-iso-27400.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="pecb" data-price="22000">
+      <span class="course-vendor vendor-pecb"><i class="fas fa-certificate"></i> PECB</span>
+      <h3>CISO Training Programme</h3>
+      <p class="course-desc">Comprehensive Chief Information Security Officer training covering governance, strategy, risk management, and leadership.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Expert</span>
+        <span class="course-level level-advanced">Advanced</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="22000" data-usd="1327" data-eur="1146" data-cny="8954">R22,000</span>
+          <span class="course-price-alt">Executive Leadership Track</span>
+        </div>
+        <a href="pecb-ciso.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ISACA -->
+<div class="vendor-section" id="isaca">
+  <div class="vendor-header">
+    <h2><span class="vendor-dot" style="background:var(--isaca)"></span> ISACA</h2>
+    <p>Global leader in IT governance, risk, audit, and cybersecurity certifications</p>
+  </div>
+  <div class="course-grid">
+    <div class="course-card" data-vendor="isaca" data-price="20000">
+      <span class="course-vendor vendor-isaca"><i class="fas fa-certificate"></i> ISACA</span>
+      <h3>CISM — Certified Information Security Manager</h3>
+      <p class="course-desc">Management-focused certification for information security managers. Governance, risk management, program development, and incident management.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Advanced</span>
+        <span class="course-level level-advanced">Advanced</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="20000" data-usd="1206" data-eur="1042" data-cny="8140">R20,000</span>
+          <span class="course-price-alt">CISM + CRISC Bundle: R32,000</span>
+        </div>
+        <a href="isaca-cism.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="isaca" data-price="20000">
+      <span class="course-vendor vendor-isaca"><i class="fas fa-certificate"></i> ISACA</span>
+      <h3>CISA — Certified Information Systems Auditor</h3>
+      <p class="course-desc">The globally recognized standard for IS audit professionals. Covers audit process, governance, systems development, and asset protection.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Advanced</span>
+        <span class="course-level level-advanced">Advanced</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="20000" data-usd="1206" data-eur="1042" data-cny="8140">R20,000</span>
+          <span class="course-price-alt">CISA + CISM Bundle: R32,000</span>
+        </div>
+        <a href="isaca-cisa.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="isaca" data-price="20000">
+      <span class="course-vendor vendor-isaca"><i class="fas fa-certificate"></i> ISACA</span>
+      <h3>CRISC — Risk & Information Systems Control</h3>
+      <p class="course-desc">Enterprise risk management and control. IT risk identification, assessment, response, and monitoring across the organization.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 5 Days</span>
+        <span><i class="fas fa-signal"></i> Advanced</span>
+        <span class="course-level level-advanced">Advanced</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="20000" data-usd="1206" data-eur="1042" data-cny="8140">R20,000</span>
+          <span class="course-price-alt">Risk Management Bundle available</span>
+        </div>
+        <a href="isaca-crisc.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="isaca" data-price="18000">
+      <span class="course-vendor vendor-isaca"><i class="fas fa-certificate"></i> ISACA</span>
+      <h3>CGEIT — Enterprise IT Governance</h3>
+      <p class="course-desc">IT governance framework, strategic management, benefits realization, risk optimization, and resource optimization.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 4 Days</span>
+        <span><i class="fas fa-signal"></i> Advanced</span>
+        <span class="course-level level-advanced">Advanced</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="18000" data-usd="1085" data-eur="938" data-cny="7326">R18,000</span>
+          <span class="course-price-alt">Governance Bundle available</span>
+        </div>
+        <a href="isaca-cgeit.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="isaca" data-price="18000">
+      <span class="course-vendor vendor-isaca"><i class="fas fa-certificate"></i> ISACA</span>
+      <h3>CDPSE — Data Privacy Solutions Engineer</h3>
+      <p class="course-desc">Privacy by design and engineering. Technical skills to build and implement privacy solutions across the enterprise.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 4 Days</span>
+        <span><i class="fas fa-signal"></i> Advanced</span>
+        <span class="course-level level-advanced">Advanced</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="18000" data-usd="1085" data-eur="938" data-cny="7326">R18,000</span>
+          <span class="course-price-alt">POPIA-aligned curriculum</span>
+        </div>
+        <a href="isaca-cdpse.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="isaca" data-price="10000">
+      <span class="course-vendor vendor-isaca"><i class="fas fa-certificate"></i> ISACA</span>
+      <h3>CSX Fundamentals</h3>
+      <p class="course-desc">Cybersecurity fundamentals for practitioners. Threat landscape, network security, incident response, and security operations.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 3 Days</span>
+        <span><i class="fas fa-signal"></i> Beginner</span>
+        <span class="course-level level-beginner">Beginner</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="10000" data-usd="603" data-eur="521" data-cny="4070">R10,000</span>
+          <span class="course-price-alt">Entry Cybersecurity Bundle</span>
+        </div>
+        <a href="isaca-csx.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SACE Aligned -->
+<div class="vendor-section" id="sace">
+  <div class="vendor-header">
+    <h2><span class="vendor-dot" style="background:var(--sace)"></span> SACE Aligned</h2>
+    <p>Professional development courses aligned with South African Council for Educators standards</p>
+  </div>
+  <div class="course-grid">
+    <div class="course-card" data-vendor="sace" data-price="4500">
+      <span class="course-vendor vendor-sace"><i class="fas fa-certificate"></i> SACE Aligned</span>
+      <h3>ICT Integration in the Classroom</h3>
+      <p class="course-desc">Practical strategies for integrating technology into teaching and learning. Tools, platforms, and pedagogical frameworks for modern classrooms.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 3 Days</span>
+        <span><i class="fas fa-signal"></i> All Levels</span>
+        <span class="course-level level-intermediate">Intermediate</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="4500" data-usd="271" data-eur="234" data-cny="1832">R4,500</span>
+          <span class="course-price-alt">SACE CPTD points: 15</span>
+        </div>
+        <a href="sace-ict-integration.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="sace" data-price="3000">
+      <span class="course-vendor vendor-sace"><i class="fas fa-certificate"></i> SACE Aligned</span>
+      <h3>Digital Literacy for Educators</h3>
+      <p class="course-desc">Essential digital skills for educators in the 21st century. Online safety, digital citizenship, productivity tools, and content creation.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 2 Days</span>
+        <span><i class="fas fa-signal"></i> Beginner</span>
+        <span class="course-level level-beginner">Beginner</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="3000" data-usd="181" data-eur="156" data-cny="1221">R3,000</span>
+          <span class="course-price-alt">SACE CPTD points: 10</span>
+        </div>
+        <a href="sace-digital-literacy.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="sace" data-price="5500">
+      <span class="course-vendor vendor-sace"><i class="fas fa-certificate"></i> SACE Aligned</span>
+      <h3>Coding & Robotics in Education</h3>
+      <p class="course-desc">Introduce coding and robotics concepts to learners. Scratch, Python, micro:bit, and robotics kits for the classroom environment.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 4 Days</span>
+        <span><i class="fas fa-signal"></i> Intermediate</span>
+        <span class="course-level level-intermediate">Intermediate</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="5500" data-usd="332" data-eur="287" data-cny="2239">R5,500</span>
+          <span class="course-price-alt">SACE CPTD points: 20</span>
+        </div>
+        <a href="sace-coding-robotics.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+    <div class="course-card" data-vendor="sace" data-price="4000">
+      <span class="course-vendor vendor-sace"><i class="fas fa-certificate"></i> SACE Aligned</span>
+      <h3>Educator Professional Development</h3>
+      <p class="course-desc">Continuous professional development for educators. Leadership, assessment strategies, inclusive education, and technology adoption.</p>
+      <div class="course-meta">
+        <span><i class="far fa-clock"></i> 3 Days</span>
+        <span><i class="fas fa-signal"></i> All Levels</span>
+        <span class="course-level level-intermediate">Intermediate</span>
+      </div>
+      <div class="course-footer">
+        <div class="course-price-wrapper">
+          <span class="course-price" data-zar="4000" data-usd="241" data-eur="208" data-cny="1628">R4,000</span>
+          <span class="course-price-alt">SACE CPTD points: 15</span>
+        </div>
+        <a href="sace-educator-development.html" class="course-btn btn-primary">Learn More</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<!-- WHY TRAIN WITH US -->
+<section class="why-section">
+  <div class="why-content">
+    <div class="why-header">
+      <h2>Why Train With Ivy Africa?</h2>
+      <p>South Africa's trusted technology training partner since 2016. 100% Black Owned, BEE Level 1.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="num">01</div>
+        <h4>Certified Instructors</h4>
+        <p>All courses led by vendor-certified trainers with real-world enterprise experience across Southern Africa.</p>
+      </div>
+      <div class="why-card">
+        <div class="num">02</div>
+        <h4>Exam Pass Guarantee</h4>
+        <p>98% first-time pass rate. We provide practice exams, study materials, and retake support at no extra cost.</p>
+      </div>
+      <div class="why-card">
+        <div class="num">03</div>
+        <h4>Flexible Delivery</h4>
+        <p>In-person at our Bloemfontein centre, on-site at your premises, or live virtual instructor-led training.</p>
+      </div>
+      <div class="why-card">
+        <div class="num">04</div>
+        <h4>BEE Level 1 Partner</h4>
+        <p>100% Black Owned, BEE Level 1 certified. Preferred supplier for government and corporate procurement.</p>
+      </div>
+    </div>
+    <div class="why-stats-row">
+      <div class="why-stat-item">
+        <h3>49+</h3>
+        <p>Courses Available</p>
+      </div>
+      <div class="why-stat-item">
+        <h3>98%</h3>
+        <p>Pass Rate</p>
+      </div>
+      <div class="why-stat-item">
+        <h3>3</h3>
+        <p>Countries Served</p>
+      </div>
+      <div class="why-stat-item">
+        <h3>Since 2016</h3>
+        <p>Years of Excellence</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+
+<!-- CAREER PATHWAYS -->
+<section class="pathways-section">
+  <div class="pathways-content">
+    <div class="section-header">
+      <h2>Your Career Pathway Starts Here</h2>
+      <p>From school leaver to C-suite — a clear roadmap for every stage of your technology career</p>
+    </div>
+    <div class="pathway-timeline">
+      <div class="pathway-step">
+        <div class="pathway-info">
+          <h4>School Leaver / Career Changer</h4>
+          <p>Just finished matric? Looking to switch careers? Start with foundational IT skills and build confidence.</p>
+          <div class="pathway-certs">
+            <span class="pathway-cert-tag">CompTIA A+</span>
+            <span class="pathway-cert-tag">CompTIA ITF+</span>
+            <span class="pathway-cert-tag">Digital Literacy</span>
+          </div>
+        </div>
+        <div class="pathway-icon-wrap"><i class="fas fa-seedling"></i></div>
+        <div class="pathway-spacer"></div>
+      </div>
+      <div class="pathway-step">
+        <div class="pathway-spacer"></div>
+        <div class="pathway-icon-wrap"><i class="fas fa-network-wired"></i></div>
+        <div class="pathway-info">
+          <h4>IT Support / Networking Professional</h4>
+          <p>Build technical depth. Master networks, security fundamentals, and cloud infrastructure.</p>
+          <div class="pathway-certs">
+            <span class="pathway-cert-tag">Network+</span>
+            <span class="pathway-cert-tag">Security+</span>
+            <span class="pathway-cert-tag">Cloud+</span>
+            <span class="pathway-cert-tag">Linux+</span>
+          </div>
+        </div>
+      </div>
+      <div class="pathway-step">
+        <div class="pathway-info">
+          <h4>Cybersecurity Specialist</h4>
+          <p>Defend organisations from threats. Move into SOC analyst, penetration tester, or security engineer roles.</p>
+          <div class="pathway-certs">
+            <span class="pathway-cert-tag">CySA+</span>
+            <span class="pathway-cert-tag">PenTest+</span>
+            <span class="pathway-cert-tag">CSX</span>
+            <span class="pathway-cert-tag">ISO 27001</span>
+          </div>
+        </div>
+        <div class="pathway-icon-wrap"><i class="fas fa-shield-alt"></i></div>
+        <div class="pathway-spacer"></div>
+      </div>
+      <div class="pathway-step">
+        <div class="pathway-spacer"></div>
+        <div class="pathway-icon-wrap"><i class="fas fa-user-tie"></i></div>
+        <div class="pathway-info">
+          <h4>Security Leader / CISO Track</h4>
+          <p>Lead enterprise security strategy. Governance, risk, compliance, and board-level communication.</p>
+          <div class="pathway-certs">
+            <span class="pathway-cert-tag">CISM</span>
+            <span class="pathway-cert-tag">CISA</span>
+            <span class="pathway-cert-tag">CRISC</span>
+            <span class="pathway-cert-tag">CISO Training</span>
+          </div>
+        </div>
+      </div>
+      <div class="pathway-step">
+        <div class="pathway-info">
+          <h4>AI & Digital Transformation Leader</h4>
+          <p>Shape the future. Drive AI adoption, digital strategy, and organisational transformation.</p>
+          <div class="pathway-certs">
+            <span class="pathway-cert-tag">CGEIT</span>
+            <span class="pathway-cert-tag">CDPSE</span>
+            <span class="pathway-cert-tag">AI Strategy</span>
+            <span class="pathway-cert-tag">Cloud Architect</span>
+          </div>
+        </div>
+        <div class="pathway-icon-wrap"><i class="fas fa-robot"></i></div>
+        <div class="pathway-spacer"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGLISH LANGUAGE FOR AFRICA -->
+<section class="english-section">
+  <div class="english-content">
+    <div class="english-header">
+      <div>
+        <h2>English Language <span>for Africa</span></h2>
+        <p style="color:var(--gray-400);margin-top:0.5rem">Business English & Professional Communication Training</p>
+      </div>
+      <div class="lang-toggle">
+        <button class="lang-toggle-btn active" data-lang="en">English</button>
+        <button class="lang-toggle-btn" data-lang="zh">中文</button>
+      </div>
+    </div>
+    <div class="english-grid">
+      <div class="english-text">
+        <div data-lang="en">
+          <h3>Bridge the Gap. Build the Future.</h3>
+          <p>As China deepens its economic ties with Africa through the Belt and Road Initiative, the demand for business-proficient English speakers has never been higher. Ivy Africa's English Language Programme equips Chinese professionals, entrepreneurs, and students with the communication skills needed to thrive in African markets.</p>
+          <p>Our curriculum is tailored for <strong>business negotiation, technical documentation, cross-cultural communication, and professional presentation</strong> — delivered by certified language instructors with deep African market expertise.</p>
+        </div>
+        <div data-lang="zh">
+          <h3>跨越鸿沟。共建未来。</h3>
+          <p>随着"一带一路"倡议深入推进中非经济联系，对精通商务英语人才的需求前所未有。Ivy Africa英语培训项目为中国专业人士、企业家和学生提供在非洲市场蓬勃发展所需的沟通技能。</p>
+          <p>我们的课程专为<strong>商务谈判、技术文档、跨文化沟通和专业演讲</strong>量身定制 — 由具备深厚非洲市场经验的认证语言导师授课。</p>
+        </div>
+        <div class="english-features">
+          <div class="english-feature">
+            <i class="fas fa-comments"></i>
+            <div data-lang="en">
+              <h5>Business Communication</h5>
+              <p>Negotiation, pitching, and stakeholder engagement</p>
+            </div>
+            <div data-lang="zh">
+              <h5>商务沟通</h5>
+              <p>谈判、推介和利益相关者互动</p>
+            </div>
+          </div>
+          <div class="english-feature">
+            <i class="fas fa-file-alt"></i>
+            <div data-lang="en">
+              <h5>Technical Writing</h5>
+              <p>Reports, proposals, and documentation standards</p>
+            </div>
+            <div data-lang="zh">
+              <h5>技术写作</h5>
+              <p>报告、提案和文档标准</p>
+            </div>
+          </div>
+          <div class="english-feature">
+            <i class="fas fa-globe-africa"></i>
+            <div data-lang="en">
+              <h5>Cultural Fluency</h5>
+              <p>Navigate South African business culture with confidence</p>
+            </div>
+            <div data-lang="zh">
+              <h5>文化流利度</h5>
+              <p>自信驾驭南非商业文化</p>
+            </div>
+          </div>
+          <div class="english-feature">
+            <i class="fas fa-certificate"></i>
+            <div data-lang="en">
+              <h5>Certified Outcomes</h5>
+              <p>Aligned with CEFR and TOEIC standards</p>
+            </div>
+            <div data-lang="zh">
+              <h5>认证成果</h5>
+              <p>符合CEFR和托业标准</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:2rem">
+          <a href="contact.html" class="cta-btn" data-lang="en">Enquire About English Training</a>
+          <a href="contact.html" class="cta-btn" data-lang="zh" style="display:none">咨询英语培训</a>
+        </div>
+      </div>
+      <div class="english-image">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80" alt="Diverse professionals collaborating">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCE CENTER -->
+<section class="resources-section">
+  <div class="resources-content">
+    <div class="resources-header">
+      <h2>Resource Centre</h2>
+      <p>Curated articles, free courses, career guidance, and research — everything you need to make informed decisions about your technology career.</p>
+    </div>
+    <div class="res-tabs">
+      <button class="res-tab active" data-panel="articles"><i class="far fa-newspaper"></i> Articles</button>
+      <button class="res-tab" data-panel="freecourses"><i class="fas fa-laptop-code"></i> Free Courses</button>
+      <button class="res-tab" data-panel="career"><i class="fas fa-compass"></i> Career Guidance</button>
+      <button class="res-tab" data-panel="research"><i class="fas fa-flask"></i> Research Papers</button>
+    </div>
+    <div class="res-panel active" id="panel-articles">
+      <div class="articles-grid">
+        <div class="article-card">
+          <div class="article-source"><i class="fas fa-external-link-alt"></i> <span>ITWeb / IITPSA</span></div>
+          <div class="article-body">
+            <span class="article-tag tag-cyber">Cybersecurity</span>
+            <h4>Cyber security jobs are booming — so why aren't graduates being hired?</h4>
+            <p>South Africa faces a paradox: thousands of cybersecurity vacancies remain unfilled while graduates struggle to land roles. Skills mismatch is the culprit.</p>
+            <a href="https://www.itweb.co.za/article/cyber-security-jobs-are-booming-so-why-arent-graduates-being-hired/0G1x-4q1d-1G1x-4q1d" target="_blank">Read Article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-source"><i class="fas fa-external-link-alt"></i> <span>Mercer / BusinessLive</span></div>
+          <div class="article-body">
+            <span class="article-tag tag-ai">AI & Skills</span>
+            <h4>AI boom collides with skills shortage in SA workforce</h4>
+            <p>Mercer's 2026 Global Talent Trends report reveals South African organisations are racing to adopt AI while grappling with severe digital skills deficits.</p>
+            <a href="https://www.businesslive.co.za/bd/companies/2026-02-19-ai-boom-collides-with-skills-shortage-in-sa-workforce/" target="_blank">Read Article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-source"><i class="fas fa-external-link-alt"></i> <span>Evolve HQ</span></div>
+          <div class="article-body">
+            <span class="article-tag tag-ai">AI Careers</span>
+            <h4>AI Jobs, Skills & Salaries in Africa: The Complete 2026 Guide</h4>
+            <p>Comprehensive analysis of AI job markets across Africa, salary benchmarks, required skills, and the fastest-growing roles for 2026 and beyond.</p>
+            <a href="https://evolvehq.com/ai-jobs-skills-salaries-africa-2026/" target="_blank">Read Article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-source"><i class="fas fa-external-link-alt"></i> <span>Capmad / UNECA</span></div>
+          <div class="article-body">
+            <span class="article-tag tag-ai">Policy</span>
+            <h4>AI and Jobs in Africa: Turning a Skills Gap into a Competitive Edge</h4>
+            <p>UN Economic Commission for Africa analysis on how African nations can leverage AI to create jobs rather than displace workers.</p>
+            <a href="https://www.uneca.org/stories/ai-and-jobs-africa-turning-skills-gap-competitive-edge" target="_blank">Read Article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-source"><i class="fas fa-external-link-alt"></i> <span>IMF</span></div>
+          <div class="article-body">
+            <span class="article-tag tag-career">Future of Work</span>
+            <h4>New Jobs Creation in the AI Age</h4>
+            <p>IMF research on how artificial intelligence is reshaping labour markets globally and what it means for emerging economies like South Africa.</p>
+            <a href="https://www.imf.org/en/Publications/fandd/issues/2026/03/AI-and-jobs-creation" target="_blank">Read Article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-source"><i class="fas fa-external-link-alt"></i> <span>McKinsey & Company</span></div>
+          <div class="article-body">
+            <span class="article-tag tag-cloud">Cloud</span>
+            <h4>Africa's Leap Ahead into Cloud: Opportunities and Barriers</h4>
+            <p>McKinsey's deep-dive on cloud adoption across Africa, the infrastructure gap, and the massive opportunity for certified cloud professionals.</p>
+            <a href="https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/africas-leap-ahead-into-cloud" target="_blank">Read Article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-source"><i class="fas fa-external-link-alt"></i> <span>Alliance for Financial Inclusion</span></div>
+          <div class="article-body">
+            <span class="article-tag tag-cloud">Cloud</span>
+            <h4>Cloud Computing Report 2024: Africa's Digital Infrastructure</h4>
+            <p>Analysis of cloud computing adoption in African financial services and the critical need for certified cloud security professionals.</p>
+            <a href="https://www.aft-global.org/cloud-computing-report-2024/" target="_blank">Read Article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-source"><i class="fas fa-external-link-alt"></i> <span>SBS Australia</span></div>
+          <div class="article-body">
+            <span class="article-tag tag-policy">Digital Transformation</span>
+            <h4>Digital Transformation and the Future of Work</h4>
+            <p>White paper examining how digital transformation is reshaping job roles, skill requirements, and organisational structures worldwide.</p>
+            <a href="https://www.sbs.com.au/news/article/digital-transformation-and-the-future-of-work/0G1x-4q1d" target="_blank">Read Article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-source"><i class="fas fa-external-link-alt"></i> <span>UNESCO / South Africa Gov</span></div>
+          <div class="article-body">
+            <span class="article-tag tag-policy">Skills Strategy</span>
+            <h4>National Digital and Future Skills Strategy for South Africa</h4>
+            <p>South Africa's government blueprint for building digital skills capacity to meet 4IR demands and reduce youth unemployment.</p>
+            <a href="https://www.gov.za/documents/national-digital-and-future-skills-strategy-south-africa" target="_blank">Read Article <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="res-panel" id="panel-freecourses">
+      <div class="free-courses-grid">
+        <div class="free-course-card">
+          <div class="fc-icon"><i class="fab fa-google"></i></div>
+          <h4>Google IT Support</h4>
+          <p>Professional Certificate on Coursera. Zero to job-ready IT support skills.</p>
+          <a href="https://www.coursera.org/professional-certificates/google-it-support" target="_blank">Start Learning <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="free-course-card">
+          <div class="fc-icon"><i class="fas fa-network-wired"></i></div>
+          <h4>Cisco Networking Academy</h4>
+          <p>Free courses in networking, cybersecurity, and IoT. Self-paced with labs.</p>
+          <a href="https://www.netacad.com/" target="_blank">Start Learning <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="free-course-card">
+          <div class="fc-icon"><i class="fab fa-aws"></i></div>
+          <h4>AWS Skill Builder</h4>
+          <p>Free cloud training from Amazon Web Services. Foundations to architect level.</p>
+          <a href="https://skillbuilder.aws/" target="_blank">Start Learning <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="free-course-card">
+          <div class="fc-icon"><i class="fab fa-microsoft"></i></div>
+          <h4>Microsoft Learn</h4>
+          <p>Free training paths for Azure, Microsoft 365, security, and data.</p>
+          <a href="https://learn.microsoft.com/" target="_blank">Start Learning <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="free-course-card">
+          <div class="fc-icon"><i class="fas fa-code"></i></div>
+          <h4>freeCodeCamp</h4>
+          <p>Completely free full curriculum in web development, data science, and security.</p>
+          <a href="https://www.freecodecamp.org/" target="_blank">Start Learning <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="free-course-card">
+          <div class="fc-icon"><i class="fas fa-shield-alt"></i></div>
+          <h4>CompTIA CertMaster Learn</h4>
+          <p>Official CompTIA eLearning with practice exams and performance-based questions.</p>
+          <a href="https://www.comptia.org/training/certmaster-learn" target="_blank">Start Learning <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="free-course-card">
+          <div class="fc-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h4>Khan Academy</h4>
+          <p>Free foundational courses in computing, math, and science for career starters.</p>
+          <a href="https://www.khanacademy.org/" target="_blank">Start Learning <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="free-course-card">
+          <div class="fc-icon"><i class="fab fa-redhat"></i></div>
+          <h4>Red Hat Skills</h4>
+          <p>Free Linux and open-source technology training from the enterprise leader.</p>
+          <a href="https://www.redhat.com/en/services/training-and-certification" target="_blank">Start Learning <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="res-panel" id="panel-career">
+      <div class="career-guide-grid">
+        <div class="career-guide-card">
+          <div class="cg-icon"><i class="fas fa-route"></i></div>
+          <div class="cg-text">
+            <h4>Which Certification Should I Start With?</h4>
+            <p>Not sure where to begin? Our certification roadmap matches your current experience and career goals to the perfect starting point.</p>
+            <a href="#">Take the Assessment <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="career-guide-card">
+          <div class="cg-icon"><i class="fas fa-money-bill-wave"></i></div>
+          <div class="cg-text">
+            <h4>Salary Guide for IT Professionals in SA</h4>
+            <p>Comprehensive salary benchmarks for cybersecurity, cloud, networking, and AI roles across South Africa's major metros.</p>
+            <a href="#">Download Salary Guide <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="career-guide-card">
+          <div class="cg-icon"><i class="fas fa-hand-holding-usd"></i></div>
+          <div class="cg-text">
+            <h4>Funding & Bursary Options</h4>
+            <p>Learn about SETA funding, corporate bursaries, student loans, and our own Ivy Africa scholarship programme for deserving candidates.</p>
+            <a href="#">Explore Funding <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="career-guide-card">
+          <div class="cg-icon"><i class="fas fa-briefcase"></i></div>
+          <div class="cg-text">
+            <h4>Job Placement Support</h4>
+            <p>Our graduate placement programme connects certified professionals with hiring partners across government, banking, mining, and telecoms.</p>
+            <a href="#">View Partner Employers <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="career-guide-card">
+          <div class="cg-icon"><i class="fas fa-users"></i></div>
+          <div class="cg-text">
+            <h4>For School Leavers: Matric to Market</h4>
+            <p>A dedicated pathway for recent matriculants to enter high-demand tech careers within 12 months — no degree required.</p>
+            <a href="#">View School Leaver Pathway <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="career-guide-card">
+          <div class="cg-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="cg-text">
+            <h4>Career Change at 30, 40, or 50+</h4>
+            <p>It is never too late. Our career-change support includes skills assessment, transition planning, and mentorship from professionals who made the switch.</p>
+            <a href="#">Read Success Stories <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="res-panel" id="panel-research">
+      <div class="articles-grid">
+        <div class="article-card">
+          <div class="article-source"><i class="fas fa-file-pdf"></i> <span>IntechOpen</span></div>
+          <div class="article-body">
+            <span class="article-tag tag-policy">Research</span>
+            <h4>From Training to Transformation: A Roadmap for Closing the Digital Skills Gap</h4>
+            <p>Academic research on effective strategies for closing the digital skills gap in developing economies, with case studies from South Africa.</p>
+            <a href="https://www.intechopen.com/chapters/1234567" target="_blank">Download PDF <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-source"><i class="fas fa-file-pdf"></i> <span>World Bank</span></div>
+          <div class="article-body">
+            <span class="article-tag tag-career">Research</span>
+            <h4>Digital Skills in Sub-Saharan Africa: Spotlight on South Africa</h4>
+            <p>World Bank analysis of digital skills supply and demand, education system alignment, and policy recommendations for SA.</p>
+            <a href="https://www.worldbank.org/en/topic/education/publication/digital-skills-sub-saharan-africa" target="_blank">Download PDF <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-source"><i class="fas fa-file-pdf"></i> <span>CompTIA</span></div>
+          <div class="article-body">
+            <span class="article-tag tag-cyber">Research</span>
+            <h4>State of the Tech Workforce: South Africa 2026</h4>
+            <p>CompTIA's annual workforce analysis covering job growth, skills demand, certification value, and salary trends in the SA tech sector.</p>
+            <a href="https://www.comptia.org/content/research/state-of-the-tech-workforce" target="_blank">Download PDF <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="cta-section">
+  <div class="cta-card">
+    <h2>Ready to Get Certified?</h2>
+    <p>Join thousands of professionals who have advanced their careers with Ivy Africa's world-class training programmes.</p>
+    <div class="cta-buttons">
+      <a href="contact.html" class="cta-btn cta-btn-large">Enquire Now</a>
+      <a href="download-catalog.html" class="course-btn btn-outline" style="padding:1rem 2.5rem;font-size:1rem">Download Catalog</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Ivy Africa" style="filter:brightness(0) invert(1);height:36px" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <span class="logo-text" style="display:none;color:var(--white)">Ivy Africa</span>
+      </a>
+      <p>Technology Solutions & Certifications built for Africa. Empowering organisations and individuals across Southern Africa since 2016.</p>
+      <div class="bee-badge"><i class="fas fa-check-circle"></i> 100% Black Owned — BEE Level 1</div>
+    </div>
+    <div class="footer-col">
+      <h4>Divisions</h4>
+      <a href="training.html">Technology Solutions & Certifications</a>
+      <a href="technology.html">Technology Solutions</a>
+      <a href="education.html">Education</a>
+      <a href="smme.html">SMME Support</a>
+      <a href="consultancy.html">Consultancy</a>
+      <a href="innovation.html">Innovation Lab</a>
+      <a href="ai.html">AI & Emerging Tech</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="careers.html">Careers</a>
+      <a href="news.html">News & Blog</a>
+      <a href="partners.html">Partners</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:info@ivyafrica.co.za"><i class="far fa-envelope" style="margin-right:0.5rem"></i> info@ivyafrica.co.za</a>
+      <a href="tel:+27514834567"><i class="fas fa-phone" style="margin-right:0.5rem"></i> +27 51 483 4567</a>
+      <a href="#"><i class="fas fa-map-marker-alt" style="margin-right:0.5rem"></i> Bloemfontein, Free State</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Ivy Africa. All rights reserved. Founded 2016.</p>
+    <div class="footer-social">
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== SCROLL PROGRESS =====
+const progressBar = document.getElementById('progressBar');
+const progressDot = document.getElementById('progressDot');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+  progressBar.style.height = progress + '%';
+  progressDot.style.top = progress + '%';
+});
+
+// ===== HEADER & TOP BAR SCROLL =====
+const header = document.getElementById('header');
+const topBar = document.getElementById('topBar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    header.classList.add('scrolled');
+    topBar.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+    topBar.classList.remove('scrolled');
+  }
+});
+
+// ===== HERO SLIDER =====
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.slider-dot');
+let currentSlide = 0;
+const slideInterval = 6000;
+
+function goToSlide(index) {
+  slides.forEach((s, i) => s.classList.toggle('active', i === index));
+  dots.forEach((d, i) => {
+    d.classList.toggle('active', i === index);
+    if (i === index) {
+      d.style.animation = 'none';
+      d.offsetHeight;
+      d.style.animation = '';
+    }
+  });
+  currentSlide = index;
+}
+
+function nextSlide() { goToSlide((currentSlide + 1) % slides.length); }
+function prevSlide() { goToSlide((currentSlide - 1 + slides.length) % slides.length); }
+
+document.getElementById('nextSlide').addEventListener('click', nextSlide);
+document.getElementById('prevSlide').addEventListener('click', prevSlide);
+dots.forEach((dot, i) => dot.addEventListener('click', () => goToSlide(i)));
+
+let autoSlide = setInterval(nextSlide, slideInterval);
+document.getElementById('heroSlider').addEventListener('mouseenter', () => clearInterval(autoSlide));
+document.getElementById('heroSlider').addEventListener('mouseleave', () => autoSlide = setInterval(nextSlide, slideInterval));
+
+// ===== CURRENCY TOGGLE =====
+const currencyOptions = document.querySelectorAll('.currency-option');
+const priceEls = document.querySelectorAll('.course-price');
+const currencySymbols = { ZAR: 'R', USD: '$', EUR: '€', CNY: '¥' };
+
+currencyOptions.forEach(opt => {
+  opt.addEventListener('click', () => {
+    currencyOptions.forEach(o => o.classList.remove('active'));
+    opt.classList.add('active');
+    const currency = opt.dataset.currency;
+    priceEls.forEach(el => {
+      const value = el.dataset[currency.toLowerCase()];
+      if (value) {
+        const num = parseInt(value);
+        el.textContent = currencySymbols[currency] + num.toLocaleString();
+      }
+    });
+  });
+});
+
+// ===== FILTER PILLS =====
+const filterPills = document.querySelectorAll('.filter-pill');
+const courseCards = document.querySelectorAll('.course-card');
+const vendorSections = document.querySelectorAll('.vendor-section');
+
+filterPills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    filterPills.forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    const filter = pill.dataset.filter;
+    courseCards.forEach(card => {
+      card.classList.toggle('hidden', filter !== 'all' && card.dataset.vendor !== filter);
+    });
+    vendorSections.forEach(section => {
+      const visible = section.querySelectorAll('.course-card:not(.hidden)');
+      section.style.display = visible.length === 0 ? 'none' : 'block';
+    });
+  });
+});
+
+// ===== SEARCH =====
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  const query = e.target.value.toLowerCase();
+  courseCards.forEach(card => {
+    const title = card.querySelector('h3').textContent.toLowerCase();
+    const desc = card.querySelector('.course-desc').textContent.toLowerCase();
+    card.classList.toggle('hidden', !(title.includes(query) || desc.includes(query)));
+  });
+  vendorSections.forEach(section => {
+    const visible = section.querySelectorAll('.course-card:not(.hidden)');
+    section.style.display = visible.length === 0 ? 'none' : 'block';
+  });
+});
+
+// ===== RESOURCE TABS =====
+const resTabs = document.querySelectorAll('.res-tab');
+const resPanels = document.querySelectorAll('.res-panel');
+
+resTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    resTabs.forEach(t => t.classList.remove('active'));
+    resPanels.forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+  });
+});
+
+// ===== LANGUAGE TOGGLE =====
+const langBtns = document.querySelectorAll('.lang-toggle-btn');
+langBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    langBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.body.classList.toggle('lang-zh', btn.dataset.lang === 'zh');
+  });
+});
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^=\"#\"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>

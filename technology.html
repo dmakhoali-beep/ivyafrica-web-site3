@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technology Solutions | Ivy Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --green: #0d8a5e; --green-light: #10b981; --green-glow: rgba(13,138,94,0.3);
+  --navy: #0a1628; --navy-light: #111d32; --navy-lighter: #1a2744;
+  --white: #ffffff; --off-white: #f8fafc; --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0; --gray-400: #94a3b8; --gray-600: #475569; --gray-800: #1e293b;
+  --expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Open Sans', sans-serif; background: var(--white);
+  color: var(--gray-800); line-height: 1.6; overflow-x: hidden;
+}
+
+/* Scroll Progress */
+.scroll-progress {
+  position: fixed; left: 24px; top: 50%; transform: translateY(-50%);
+  width: 2px; height: 120px; background: var(--gray-200);
+  z-index: 999; border-radius: 2px;
+}
+.scroll-progress-bar { width: 100%; background: var(--green); border-radius: 2px; transition: height 0.1s linear; }
+.scroll-progress-dot {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 32px; height: 32px; background: var(--white);
+  border: 2px solid var(--green); border-radius: 50%;
+  box-shadow: 0 0 20px var(--green-glow);
+  display: flex; align-items: center; justify-content: center;
+  transition: top 0.1s linear;
+}
+.scroll-progress-dot img { width: 18px; height: 18px; object-fit: contain; }
+@media (max-width: 1024px) { .scroll-progress { display: none; } }
+
+/* Top Bar */
+.top-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 40px;
+  background: var(--navy); z-index: 1001;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; font-size: 0.75rem; transition: all 0.4s var(--expo);
+}
+.top-bar.scrolled { background: rgba(10,22,40,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(13,138,94,0.3); box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+.top-bar-left, .top-bar-right { display: flex; align-items: center; gap: 1rem; }
+.top-bar a { color: var(--gray-400); text-decoration: none; transition: color 0.3s; display: flex; align-items: center; gap: 0.4rem; }
+.top-bar a:hover { color: var(--green-light); }
+.top-bar-divider { width: 1px; height: 16px; background: var(--gray-600); }
+.live-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse-dot 2s infinite; }
+@keyframes pulse-dot { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.2); } }
+.account-btn { border: 1px solid var(--gray-600); padding: 0.25rem 0.75rem; border-radius: 100px; transition: all 0.3s; }
+.account-btn:hover { border-color: var(--green); box-shadow: 0 0 15px var(--green-glow); }
+@media (max-width: 768px) { .top-bar { display: none; } }
+
+/* Header */
+.header {
+  position: fixed; top: 40px; left: 0; right: 0; height: 80px;
+  background: transparent; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; transition: all 0.5s var(--expo);
+}
+.header.scrolled { top: 0; height: 64px; background: rgba(10,22,40,0.95); backdrop-filter: blur(20px); box-shadow: 0 4px 30px rgba(0,0,0,0.2); }
+.logo { display: flex; align-items: center; gap: 0.75rem; }
+.logo img { height: 40px; width: auto; object-fit: contain; filter: brightness(0) invert(1); transition: filter 0.5s; }
+.logo-text { font-size: 1.5rem; font-weight: 700; color: var(--white); letter-spacing: -0.5px; }
+.nav { display: flex; align-items: center; gap: 2.5rem; }
+.nav-link { color: var(--white); text-decoration: none; font-size: 0.875rem; font-weight: 500; position: relative; padding: 0.5rem 0; transition: color 0.3s; }
+.nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--green); transition: width 0.4s var(--expo); }
+.nav-link:hover::after { width: 100%; }
+.nav-link:hover { color: var(--green-light); }
+.dropdown { position: relative; }
+.dropdown-toggle { display: flex; align-items: center; gap: 0.3rem; cursor: pointer; }
+.dropdown-toggle i { font-size: 0.7rem; transition: transform 0.3s; }
+.dropdown:hover .dropdown-toggle i { transform: rotate(180deg); }
+.dropdown-menu {
+  position: absolute; top: calc(100% + 0.5rem); left: 50%;
+  transform: translateX(-50%) translateY(10px); background: var(--white);
+  border-radius: 12px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  padding: 1.5rem; min-width: 220px; opacity: 0; visibility: hidden;
+  transition: all 0.4s var(--expo); border: 1px solid var(--gray-200);
+}
+.dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.dropdown-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; color: var(--gray-800); text-decoration: none; font-size: 0.85rem; font-weight: 500; border-bottom: 1px solid var(--gray-100); transition: all 0.3s; }
+.dropdown-item:last-child { border-bottom: none; }
+.dropdown-item:hover { color: var(--green); padding-left: 0.5rem; }
+.dropdown-item i { color: var(--green); font-size: 0.9rem; width: 20px; }
+
+/* Mega Menu */
+.mega-menu {
+  position: absolute; top: calc(100% + 0.5rem); left: 50%;
+  transform: translateX(-50%) translateY(10px); background: var(--white);
+  border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  padding: 2rem; width: 800px; opacity: 0; visibility: hidden;
+  transition: all 0.4s var(--expo); border: 1px solid var(--gray-200);
+}
+.dropdown:hover .mega-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.mega-grid { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; }
+.mega-sidebar { border-right: 1px solid var(--gray-200); padding-right: 1.5rem; }
+.mega-sidebar h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-400); margin-bottom: 1rem; }
+.mega-cat { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; font-size: 0.8rem; color: var(--gray-600); cursor: pointer; transition: all 0.3s; border-radius: 6px; padding-left: 0.5rem; margin-left: -0.5rem; }
+.mega-cat:hover, .mega-cat.active { background: var(--gray-100); color: var(--green); }
+.mega-cat i { width: 18px; }
+.mega-content { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.mega-col h5 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-400); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem; }
+.mega-col h5 .badge { display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
+.badge-comptia { background: #c41230; }
+.badge-pecb { background: #0056b3; }
+.badge-isaca { background: #4a148c; }
+.badge-sace { background: #d97706; }
+.mega-link { display: block; padding: 0.35rem 0; color: var(--gray-600); text-decoration: none; font-size: 0.8rem; transition: all 0.3s; }
+.mega-link:hover { color: var(--green); padding-left: 0.25rem; }
+.mega-footer { grid-column: 1 / -1; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--gray-200); display: flex; gap: 1.5rem; }
+.mega-footer a { font-size: 0.8rem; color: var(--green); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; transition: gap 0.3s; }
+.mega-footer a:hover { gap: 0.7rem; }
+
+.cta-btn {
+  background: var(--green); color: var(--white); padding: 0.6rem 1.5rem;
+  border-radius: 100px; text-decoration: none; font-size: 0.875rem;
+  font-weight: 600; transition: all 0.4s var(--expo); border: none;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.cta-btn:hover { background: var(--green-light); box-shadow: 0 10px 40px var(--green-glow); transform: translateY(-2px); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1002; }
+.hamburger span { width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+@media (max-width: 1024px) { .hamburger { display: flex; } .nav { display: none; } .header { padding: 0 1.5rem; } }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 90vh; background: var(--navy);
+  position: relative; display: flex; align-items: center;
+  padding: 140px 3rem 100px; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(13,138,94,0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(217,119,6,0.08) 0%, transparent 40%);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1920&q=80');
+  background-size: cover; background-position: center;
+  filter: brightness(0.25);
+}
+.hero-content { position: relative; z-index: 2; max-width: 750px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(13,138,94,0.15); border: 1px solid rgba(13,138,94,0.3);
+  color: var(--green-light); padding: 0.4rem 1rem;
+  border-radius: 100px; font-size: 0.8rem; font-weight: 600;
+  margin-bottom: 1.5rem; animation: fadeUp 0.8s var(--expo) both;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700;
+  color: var(--white); line-height: 1.1; margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s 0.1s var(--expo) both;
+}
+.hero h1 span { color: var(--green-light); font-weight: 800; }
+.hero p {
+  font-size: 1.125rem; color: var(--gray-400);
+  max-width: 600px; margin-bottom: 2rem;
+  animation: fadeUp 0.8s 0.2s var(--expo) both;
+}
+.hero-buttons {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.3s var(--expo) both;
+}
+.hero-btn-outline {
+  background: transparent; color: var(--white);
+  padding: 0.75rem 2rem; border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.3);
+  text-decoration: none; font-size: 0.9rem; font-weight: 600;
+  transition: all 0.4s var(--expo);
+  display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.hero-btn-outline:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
+
+.hero-stats-bar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(10,22,40,0.95), transparent);
+  padding: 3rem 3rem 2rem;
+  display: flex; gap: 3rem; z-index: 2;
+}
+.hero-stat h3 { font-size: 2rem; font-weight: 700; color: var(--green-light); }
+.hero-stat p { font-size: 0.8rem; color: var(--gray-400); margin: 0; }
+
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); opacity: 0.4; animation: float 20s infinite ease-in-out;
+}
+.orb-1 { width: 400px; height: 400px; background: var(--green); top: -100px; right: -100px; animation-delay: 0s; }
+.orb-2 { width: 300px; height: 300px; background: #d97706; bottom: -50px; left: 10%; animation-delay: -5s; opacity: 0.2; }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SOLUTIONS BY CATEGORY ===== */
+.solutions-section { padding: 6rem 3rem; background: var(--white); }
+.solutions-content { max-width: 1200px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-header h2 { font-size: 2.5rem; font-weight: 700; color: var(--navy); margin-bottom: 1rem; }
+.section-header p { color: var(--gray-600); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+.solutions-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+}
+.solution-card {
+  background: var(--white); border: 1px solid var(--gray-200);
+  border-radius: 20px; padding: 2.5rem;
+  transition: all 0.5s var(--expo); position: relative; overflow: hidden;
+}
+.solution-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 4px; background: var(--green);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s var(--expo);
+}
+.solution-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.12);
+  border-color: transparent;
+}
+.solution-card:hover::before { transform: scaleX(1); }
+.solution-icon {
+  width: 64px; height: 64px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--green), var(--green-light));
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white); font-size: 1.5rem; margin-bottom: 1.5rem;
+  box-shadow: 0 10px 30px var(--green-glow);
+}
+.solution-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-bottom: 0.75rem; }
+.solution-card p { font-size: 0.9rem; color: var(--gray-600); margin-bottom: 1.25rem; }
+.solution-features { list-style: none; }
+.solution-features li {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.85rem; color: var(--gray-600); padding: 0.35rem 0;
+}
+.solution-features li i { color: var(--green); font-size: 0.7rem; }
+
+/* ===== INDUSTRY VERTICALS ===== */
+.industries-section {
+  padding: 6rem 3rem;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
+  position: relative; overflow: hidden;
+}
+.industries-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(13,138,94,0.15) 0%, transparent 60%);
+}
+.industries-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; }
+.industries-content .section-header h2 { color: var(--white); }
+.industries-content .section-header p { color: var(--gray-400); }
+
+.industries-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.industry-card {
+  position: relative; border-radius: 20px; overflow: hidden;
+  min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 2rem; cursor: pointer; transition: all 0.5s var(--expo);
+}
+.industry-card-bg {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  filter: brightness(0.4);
+  transition: transform 0.8s var(--expo), filter 0.5s;
+}
+.industry-card:hover .industry-card-bg { transform: scale(1.1); filter: brightness(0.3); }
+.industry-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,22,40,0.95) 0%, rgba(10,22,40,0.3) 60%, transparent 100%);
+}
+.industry-card-content { position: relative; z-index: 2; }
+.industry-card-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: rgba(13,138,94,0.2); border: 1px solid rgba(13,138,94,0.3);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--green-light); font-size: 1.25rem; margin-bottom: 1rem;
+}
+.industry-card h3 { color: var(--white); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+.industry-card p { color: var(--gray-400); font-size: 0.875rem; margin-bottom: 1rem; }
+.industry-card a {
+  color: var(--green-light); text-decoration: none; font-size: 0.85rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 0.4rem; transition: gap 0.3s;
+}
+.industry-card:hover a { gap: 0.7rem; }
+
+/* ===== IMPACT STATS ===== */
+.impact-section { padding: 5rem 3rem; background: var(--off-white); }
+.impact-content { max-width: 1200px; margin: 0 auto; }
+.impact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.impact-item { text-align: center; padding: 2rem; }
+.impact-item h3 {
+  font-size: 3.5rem; font-weight: 800; color: var(--green);
+  line-height: 1; margin-bottom: 0.5rem;
+}
+.impact-item p { color: var(--gray-600); font-size: 0.9rem; font-weight: 600; }
+.impact-item span { color: var(--gray-400); font-size: 0.8rem; }
+
+/* ===== WHY CHOOSE ===== */
+.why-section { padding: 6rem 3rem; background: var(--white); }
+.why-content { max-width: 1200px; margin: 0 auto; }
+.why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.why-card {
+  display: flex; gap: 1.5rem; padding: 2rem;
+  background: var(--off-white); border-radius: 16px;
+  border: 1px solid transparent; transition: all 0.4s var(--expo);
+}
+.why-card:hover { background: var(--white); border-color: var(--gray-200); box-shadow: 0 15px 30px rgba(0,0,0,0.08); transform: translateY(-4px); }
+.why-icon {
+  width: 56px; height: 56px; min-width: 56px; border-radius: 14px;
+  background: var(--green); display: flex; align-items: center; justify-content: center;
+  color: var(--white); font-size: 1.25rem;
+}
+.why-text h4 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+.why-text p { font-size: 0.875rem; color: var(--gray-600); }
+
+/* ===== PARTNERS ===== */
+.partners-section { padding: 4rem 3rem; background: var(--navy); border-top: 1px solid rgba(255,255,255,0.05); }
+.partners-content { max-width: 1200px; margin: 0 auto; text-align: center; }
+.partners-content h3 { color: var(--gray-400); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2rem; }
+.partners-grid {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 2.5rem;
+}
+.partner-logo {
+  color: var(--gray-600); font-size: 1.25rem; font-weight: 700;
+  opacity: 0.6; transition: all 0.3s; cursor: default;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.partner-logo:hover { opacity: 1; color: var(--white); }
+.partner-logo i { font-size: 1.5rem; }
+
+/* ===== CASE STUDIES ===== */
+.cases-section { padding: 6rem 3rem; background: var(--white); }
+.cases-content { max-width: 1200px; margin: 0 auto; }
+.cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.case-card {
+  background: var(--white); border: 1px solid var(--gray-200);
+  border-radius: 20px; overflow: hidden;
+  transition: all 0.5s var(--expo);
+}
+.case-card:hover { transform: translateY(-6px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.12); border-color: transparent; }
+.case-image { height: 200px; background-size: cover; background-position: center; position: relative; }
+.case-image::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,22,40,0.8) 0%, transparent 60%);
+}
+.case-tag {
+  position: absolute; top: 1rem; left: 1rem;
+  padding: 0.35rem 0.75rem; border-radius: 100px;
+  background: var(--green); color: var(--white);
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase; z-index: 2;
+}
+.case-body { padding: 1.5rem; }
+.case-body h4 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+.case-body p { font-size: 0.875rem; color: var(--gray-600); margin-bottom: 1rem; }
+.case-stat { display: flex; gap: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--gray-100); }
+.case-stat div h5 { font-size: 1.25rem; font-weight: 700; color: var(--green); }
+.case-stat div p { font-size: 0.75rem; color: var(--gray-400); margin: 0; }
+
+/* ===== CTA ===== */
+.cta-section { padding: 6rem 3rem; background: var(--off-white); }
+.cta-card {
+  max-width: 900px; margin: 0 auto;
+  background: var(--navy); border-radius: 24px;
+  padding: 4rem; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(13,138,94,0.2) 0%, transparent 70%);
+  animation: pulse-glow 4s infinite ease-in-out;
+}
+@keyframes pulse-glow { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+.cta-card h2 { font-size: 2.5rem; font-weight: 700; color: var(--white); margin-bottom: 1rem; position: relative; z-index: 2; }
+.cta-card p { color: var(--gray-400); font-size: 1.1rem; margin-bottom: 2rem; position: relative; z-index: 2; max-width: 500px; margin-left: auto; margin-right: auto; }
+.cta-buttons { display: flex; gap: 1rem; justify-content: center; position: relative; z-index: 2; flex-wrap: wrap; }
+.cta-btn-large { padding: 1rem 2.5rem; font-size: 1rem; }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--navy); border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 4rem 3rem 2rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 3rem; max-width: 1200px; margin: 0 auto 3rem;
+}
+.footer-brand p { color: var(--gray-400); font-size: 0.9rem; margin-top: 1rem; line-height: 1.7; }
+.footer-brand .bee-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  margin-top: 1rem; padding: 0.4rem 1rem;
+  background: rgba(13,138,94,0.15); border: 1px solid rgba(13,138,94,0.3);
+  border-radius: 100px; font-size: 0.75rem; color: var(--green-light); font-weight: 600;
+}
+.footer-col h4 { color: var(--white); font-size: 0.9rem; font-weight: 600; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.footer-col a { display: block; color: var(--gray-400); text-decoration: none; font-size: 0.875rem; padding: 0.4rem 0; transition: color 0.3s; }
+.footer-col a:hover { color: var(--green-light); }
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto;
+  padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-bottom p { color: var(--gray-600); font-size: 0.8rem; }
+.footer-social { display: flex; gap: 1rem; }
+.footer-social a {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray-400); text-decoration: none; transition: all 0.3s;
+}
+.footer-social a:hover { background: var(--green); border-color: var(--green); color: var(--white); transform: translateY(-3px); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .solutions-grid { grid-template-columns: repeat(2, 1fr); }
+  .industries-grid { grid-template-columns: repeat(2, 1fr); }
+  .impact-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: 1fr; }
+  .cases-grid { grid-template-columns: repeat(2, 1fr); }
+  .mega-menu { width: 90vw; left: 5vw; transform: translateY(10px); }
+  .dropdown:hover .mega-menu { transform: translateY(0); }
+  .mega-grid { grid-template-columns: 1fr; }
+  .mega-sidebar { border-right: none; border-bottom: 1px solid var(--gray-200); padding-right: 0; padding-bottom: 1rem; }
+  .mega-content { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .hero { padding: 120px 1.5rem 80px; min-height: auto; }
+  .hero-stats-bar { flex-wrap: wrap; gap: 1.5rem; padding: 2rem 1.5rem; }
+  .solutions-section { padding: 4rem 1.5rem; }
+  .solutions-grid { grid-template-columns: 1fr; }
+  .industries-section { padding: 4rem 1.5rem; }
+  .industries-grid { grid-template-columns: 1fr; }
+  .impact-section { padding: 3rem 1.5rem; }
+  .impact-grid { grid-template-columns: 1fr 1fr; }
+  .why-section { padding: 4rem 1.5rem; }
+  .cases-section { padding: 4rem 1.5rem; }
+  .cases-grid { grid-template-columns: 1fr; }
+  .cta-section { padding: 4rem 1.5rem; }
+  .cta-card { padding: 2.5rem 1.5rem; }
+  .cta-card h2 { font-size: 1.75rem; }
+  .footer { padding: 3rem 1.5rem 1.5rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .impact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress">
+  <div class="scroll-progress-bar" id="progressBar"></div>
+  <div class="scroll-progress-dot" id="progressDot">
+    <img src="image.png" alt="Ivy" onerror="this.style.display='none'">
+  </div>
+</div>
+
+<!-- Top Bar -->
+<div class="top-bar" id="topBar">
+  <div class="top-bar-left">
+    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+    <div class="top-bar-divider"></div>
+    <a href="/careers"><span class="live-dot"></span> Join Our Team</a>
+    <a href="/news">News & Blog</a>
+  </div>
+  <div class="top-bar-right">
+    <a href="#" class="account-btn"><i class="far fa-user"></i> Account</a>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <a href="index.html" class="logo">
+    <img src="logo.png" alt="Ivy Africa" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <span class="logo-text" style="display:none">Ivy Africa</span>
+  </a>
+  <nav class="nav">
+    <div class="dropdown">
+      <a class="nav-link dropdown-toggle">Training <i class="fas fa-chevron-down"></i></a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div class="mega-sidebar">
+            <h4>Categories</h4>
+            <div class="mega-cat active"><i class="fas fa-shield-alt"></i> Cybersecurity</div>
+            <div class="mega-cat"><i class="fas fa-cloud"></i> Cloud & Infra</div>
+            <div class="mega-cat"><i class="fas fa-database"></i> Data Protection</div>
+            <div class="mega-cat"><i class="fas fa-balance-scale"></i> Risk & Compliance</div>
+            <div class="mega-cat"><i class="fas fa-business-time"></i> Business Continuity</div>
+            <div class="mega-cat"><i class="fas fa-robot"></i> AI & Emerging Tech</div>
+            <div class="mega-cat"><i class="fas fa-laptop"></i> eLearning</div>
+          </div>
+          <div class="mega-content">
+            <div class="mega-col">
+              <h5><span class="badge badge-comptia"></span> CompTIA</h5>
+              <a class="mega-link" href="comptia-a-plus.html">A+ (Core 1 & 2)</a>
+              <a class="mega-link" href="comptia-network-plus.html">Network+</a>
+              <a class="mega-link" href="comptia-security-plus.html">Security+</a>
+              <a class="mega-link" href="comptia-cloud-plus.html">Cloud+</a>
+              <a class="mega-link" href="comptia-cysa-plus.html">CySA+</a>
+              <a class="mega-link" href="comptia-pentest-plus.html">PenTest+</a>
+              <a class="mega-link" href="comptia-casp-plus.html">CASP+</a>
+              <a class="mega-link" href="comptia-linux-plus.html">Linux+</a>
+            </div>
+            <div class="mega-col">
+              <h5><span class="badge badge-pecb"></span> PECB</h5>
+              <a class="mega-link" href="pecb-iso-27001.html">ISO 27001 Lead Auditor</a>
+              <a class="mega-link" href="pecb-iso-27001-implementer.html">ISO 27001 Lead Implementer</a>
+              <a class="mega-link" href="pecb-iso-27002.html">ISO 27002 Manager</a>
+              <a class="mega-link" href="pecb-iso-27005.html">ISO 27005 Risk Manager</a>
+              <a class="mega-link" href="pecb-iso-27035.html">ISO 27035 Incident Manager</a>
+              <a class="mega-link" href="pecb-iso-27400.html">ISO 27400 Privacy</a>
+              <a class="mega-link" href="pecb-ciso.html">CISO Training</a>
+            </div>
+            <div class="mega-col">
+              <h5><span class="badge badge-isaca"></span> ISACA</h5>
+              <a class="mega-link" href="isaca-cism.html">CISM</a>
+              <a class="mega-link" href="isaca-cisa.html">CISA</a>
+              <a class="mega-link" href="isaca-crisc.html">CRISC</a>
+              <a class="mega-link" href="isaca-cgeit.html">CGEIT</a>
+              <a class="mega-link" href="isaca-cdpse.html">CDPSE</a>
+              <a class="mega-link" href="isaca-csx.html">CSX Fundamentals</a>
+            </div>
+            <div class="mega-col">
+              <h5><span class="badge badge-sace"></span> SACE Aligned</h5>
+              <a class="mega-link" href="sace-ict-integration.html">ICT Integration</a>
+              <a class="mega-link" href="sace-digital-literacy.html">Digital Literacy</a>
+              <a class="mega-link" href="sace-coding-robotics.html">Coding & Robotics</a>
+              <a class="mega-link" href="sace-educator-development.html">Educator Development</a>
+            </div>
+            <div class="mega-footer">
+              <a href="training-calendar.html"><i class="far fa-calendar"></i> Training Calendar</a>
+              <a href="exam-registration.html"><i class="fas fa-clipboard-check"></i> Exam Registration</a>
+              <a href="download-catalog.html"><i class="fas fa-download"></i> Download Catalog</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a class="nav-link dropdown-toggle">Technology <i class="fas fa-chevron-down"></i></a>
+      <div class="mega-menu" style="width:700px">
+        <div class="mega-content" style="grid-template-columns:repeat(4,1fr)">
+          <div class="mega-col">
+            <h5>Hardware</h5>
+            <a class="mega-link" href="#">PCs & Workstations</a>
+            <a class="mega-link" href="#">Laptops</a>
+            <a class="mega-link" href="#">Servers</a>
+            <a class="mega-link" href="#">Networking</a>
+          </div>
+          <div class="mega-col">
+            <h5>Software & Cloud</h5>
+            <a class="mega-link" href="#">Microsoft 365</a>
+            <a class="mega-link" href="#">VMware</a>
+            <a class="mega-link" href="#">Cloud Solutions</a>
+            <a class="mega-link" href="#">Backup & Recovery</a>
+          </div>
+          <div class="mega-col">
+            <h5>Security</h5>
+            <a class="mega-link" href="#">Endpoint Security</a>
+            <a class="mega-link" href="#">Firewall & Network</a>
+            <a class="mega-link" href="#">SIEM</a>
+            <a class="mega-link" href="#">Compliance</a>
+          </div>
+          <div class="mega-col">
+            <h5>Services</h5>
+            <a class="mega-link" href="#">Managed IT</a>
+            <a class="mega-link" href="#">Cloud Migration</a>
+            <a class="mega-link" href="#">Support</a>
+            <a class="mega-link" href="#">Consulting</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dropdown">
+      <a class="nav-link dropdown-toggle">Education <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown-menu" style="min-width:260px">
+        <a class="dropdown-item" href="#"><i class="fas fa-school"></i> K12 Schools</a>
+        <a class="dropdown-item" href="#"><i class="fas fa-graduation-cap"></i> TVET Colleges</a>
+        <a class="dropdown-item" href="#"><i class="fas fa-university"></i> Higher Education</a>
+        <a class="dropdown-item" href="#"><i class="fas fa-briefcase"></i> Corporate Training</a>
+      </div>
+    </div>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link" href="contact.html">Contact</a>
+    <a href="contact.html" class="cta-btn">Get in Touch</a>
+  </nav>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-server"></i> Technology Solutions</div>
+    <h1>Your Technology Partner for the <span>African Century</span></h1>
+    <p>End-to-end technology infrastructure, software, cloud, and security solutions — designed for African conditions, delivered by African engineers. From procurement to deployment to managed services.</p>
+    <div class="hero-buttons">
+      <a href="#solutions" class="cta-btn">Explore Solutions</a>
+      <a href="#contact" class="hero-btn-outline"><i class="fas fa-clipboard-check"></i> Free IT Assessment</a>
+    </div>
+  </div>
+  <div class="hero-stats-bar">
+    <div class="hero-stat"><h3>200+</h3><p>Organisations Served</p></div>
+    <div class="hero-stat"><h3>R50M+</h3><p>Infrastructure Deployed</p></div>
+    <div class="hero-stat"><h3>99.9%</h3><p>Uptime SLA</p></div>
+    <div class="hero-stat"><h3>24/7</h3><p>Support Coverage</p></div>
+  </div>
+</section>
+
+<!-- SOLUTIONS BY CATEGORY -->
+<section class="solutions-section" id="solutions">
+  <div class="solutions-content">
+    <div class="section-header">
+      <h2>Solutions That Power Africa</h2>
+      <p>From hardware procurement to full-stack cloud architecture — we design, supply, deploy, and manage technology infrastructure across every layer of your stack.</p>
+    </div>
+    <div class="solutions-grid">
+      <div class="solution-card">
+        <div class="solution-icon"><i class="fas fa-desktop"></i></div>
+        <h3>Hardware & Endpoints</h3>
+        <p>Enterprise-grade hardware procurement and lifecycle management for African conditions — from desktops to data centre servers.</p>
+        <ul class="solution-features">
+          <li><i class="fas fa-check"></i> Dell, HP, Lenovo Enterprise</li>
+          <li><i class="fas fa-check"></i> Servers & Storage Arrays</li>
+          <li><i class="fas fa-check"></i> Workstations & Peripherals</li>
+          <li><i class="fas fa-check"></i> Asset Lifecycle Management</li>
+          <li><i class="fas fa-check"></i> Warranty & Support</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon"><i class="fas fa-cloud"></i></div>
+        <h3>Cloud & Infrastructure</h3>
+        <p>Hybrid and multi-cloud architecture designed for data sovereignty, compliance, and performance across Southern Africa.</p>
+        <ul class="solution-features">
+          <li><i class="fas fa-check"></i> Microsoft Azure & 365</li>
+          <li><i class="fas fa-check"></i> AWS & Google Cloud</li>
+          <li><i class="fas fa-check"></i> Private Cloud Buildouts</li>
+          <li><i class="fas fa-check"></i> Cloud Migration Services</li>
+          <li><i class="fas fa-check"></i> Disaster Recovery</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Cybersecurity</h3>
+        <p>Defence-in-depth security architecture from endpoint to perimeter — protecting what matters most in an evolving threat landscape.</p>
+        <ul class="solution-features">
+          <li><i class="fas fa-check"></i> Endpoint Detection & Response</li>
+          <li><i class="fas fa-check"></i> Next-Gen Firewalls</li>
+          <li><i class="fas fa-check"></i> SIEM & SOC Services</li>
+          <li><i class="fas fa-check"></i> Vulnerability Management</li>
+          <li><i class="fas fa-check"></i> Compliance (POPIA, ISO 27001)</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon"><i class="fas fa-network-wired"></i></div>
+        <h3>Networking & Connectivity</h3>
+        <p>High-performance network design and implementation — LAN, WAN, wireless, and SD-WAN for campus and distributed environments.</p>
+        <ul class="solution-features">
+          <li><i class="fas fa-check"></i> Cisco, Fortinet, Ubiquiti</li>
+          <li><i class="fas fa-check"></i> Structured Cabling</li>
+          <li><i class="fas fa-check"></i> Wi-Fi 6/7 Deployment</li>
+          <li><i class="fas fa-check"></i> SD-WAN Architecture</li>
+          <li><i class="fas fa-check"></i> Network Monitoring</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon"><i class="fas fa-cogs"></i></div>
+        <h3>Software & Licensing</h3>
+        <p>Volume licensing, subscription management, and software asset optimisation — ensuring compliance while controlling costs.</p>
+        <ul class="solution-features">
+          <li><i class="fas fa-check"></i> Microsoft Licensing (CSP)</li>
+          <li><i class="fas fa-check"></i> VMware & Virtualisation</li>
+          <li><i class="fas fa-check"></i> Adobe & Productivity Suites</li>
+          <li><i class="fas fa-check"></i> SAM & Compliance Audits</li>
+          <li><i class="fas fa-check"></i> Subscription Optimisation</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon"><i class="fas fa-headset"></i></div>
+        <h3>Managed Services</h3>
+        <p>Strategic technology partnership — not just break-fix. vCIO advisory, proactive monitoring, and full IT department outsourcing.</p>
+        <ul class="solution-features">
+          <li><i class="fas fa-check"></i> 24/7 NOC & Helpdesk</li>
+          <li><i class="fas fa-check"></i> vCIO Advisory Services</li>
+          <li><i class="fas fa-check"></i> Proactive Monitoring</li>
+          <li><i class="fas fa-check"></i> Patch & Update Management</li>
+          <li><i class="fas fa-check"></i> Strategic IT Roadmapping</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRY VERTICALS -->
+<section class="industries-section" id="industries">
+  <div class="industries-content">
+    <div class="section-header">
+      <h2>Solutions by Industry</h2>
+      <p>We understand the unique regulatory, operational, and budgetary pressures of your sector — and we build technology solutions that address them.</p>
+    </div>
+    <div class="industries-grid">
+      <div class="industry-card">
+        <div class="industry-card-bg" style="background-image:url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80')"></div>
+        <div class="industry-card-overlay"></div>
+        <div class="industry-card-content">
+          <div class="industry-card-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Education</h3>
+          <p>Smart campuses, digital classrooms, student device programmes, and SACE-aligned educator development.</p>
+          <a href="#">View Education Solutions <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-card-bg" style="background-image:url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=800&q=80')"></div>
+        <div class="industry-card-overlay"></div>
+        <div class="industry-card-content">
+          <div class="industry-card-icon"><i class="fas fa-landmark"></i></div>
+          <h3>Government & Public Sector</h3>
+          <p>BEE Level 1 procurement compliance, secure infrastructure, and digital transformation for municipalities and state departments.</p>
+          <a href="#">View Government Solutions <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-card-bg" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80')"></div>
+        <div class="industry-card-overlay"></div>
+        <div class="industry-card-content">
+          <div class="industry-card-icon"><i class="fas fa-building"></i></div>
+          <h3>Corporate Enterprise</h3>
+          <p>End-to-end IT infrastructure, cloud migration, cybersecurity, and strategic technology advisory for mid-to-large enterprises.</p>
+          <a href="#">View Corporate Solutions <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-card-bg" style="background-image:url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800&q=80')"></div>
+        <div class="industry-card-overlay"></div>
+        <div class="industry-card-content">
+          <div class="industry-card-icon"><i class="fas fa-heartbeat"></i></div>
+          <h3>Healthcare</h3>
+          <p>HIPAA-aligned data protection, medical device integration, telehealth infrastructure, and secure patient data management.</p>
+          <a href="#">View Healthcare Solutions <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-card-bg" style="background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80')"></div>
+        <div class="industry-card-overlay"></div>
+        <div class="industry-card-content">
+          <div class="industry-card-icon"><i class="fas fa-hard-hat"></i></div>
+          <h3>Mining & Resources</h3>
+          <p>Ruggedised infrastructure for remote sites, IoT sensor networks, satellite connectivity, and operational technology security.</p>
+          <a href="#">View Mining Solutions <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-card-bg" style="background-image:url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80')"></div>
+        <div class="industry-card-overlay"></div>
+        <div class="industry-card-content">
+          <div class="industry-card-icon"><i class="fas fa-store"></i></div>
+          <h3>SMME & Retail</h3>
+          <p>Affordable, scalable technology packages designed for growing businesses — from POS systems to cloud backup and security.</p>
+          <a href="#">View SMME Solutions <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT STATS -->
+<section class="impact-section">
+  <div class="impact-content">
+    <div class="section-header">
+      <h2>Impact That Speaks</h2>
+      <p>Real numbers from real deployments across Southern Africa since 2016.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-item">
+        <h3 class="counter" data-target="200">0</h3>
+        <p>Organisations Served</p>
+        <span>Across SA, Botswana & Namibia</span>
+      </div>
+      <div class="impact-item">
+        <h3 class="counter" data-target="50">0</h3>
+        <p>Million Rand Deployed</p>
+        <span>In infrastructure & software</span>
+      </div>
+      <div class="impact-item">
+        <h3 class="counter" data-target="15000">0</h3>
+        <p>Endpoints Managed</p>
+        <span>Desktops, laptops & mobile</span>
+      </div>
+      <div class="impact-item">
+        <h3 class="counter" data-target="99">0</h3>
+        <p>Percent Uptime SLA</p>
+        <span>Guaranteed across all contracts</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE IVY AFRICA -->
+<section class="why-section">
+  <div class="why-content">
+    <div class="section-header">
+      <h2>Why Organisations Choose Ivy Africa</h2>
+      <p>We are not a vendor. We are a strategic technology partner invested in your long-term success.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-award"></i></div>
+        <div class="why-text">
+          <h4>BEE Level 1 — 100% Black Owned</h4>
+          <p>Maximum procurement preference points for government and corporate clients. We meet every B-BBEE requirement with full verification and transparent ownership structure.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="why-text">
+          <h4>Deep Local Presence</h4>
+          <p>Headquartered in Bloemfontein with reach across all 9 provinces, plus Botswana and Namibia. We understand local conditions, load shedding, connectivity gaps, and procurement cycles.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-user-tie"></i></div>
+        <div class="why-text">
+          <h4>vCIO — Not Just Break-Fix</h4>
+          <p>Every managed services client gets a dedicated virtual CIO who understands your business, budgets strategically, and aligns technology investments with organisational goals.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-certificate"></i></div>
+        <div class="why-text">
+          <h4>Certified Engineers & Partnerships</h4>
+          <p>Our technical team holds certifications from Microsoft, Cisco, VMware, CompTIA, and Fortinet. We are authorised partners, not grey-market resellers.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-bolt"></i></div>
+        <div class="why-text">
+          <h4>Built for African Conditions</h4>
+          <p>Load shedding resilience, satellite failover, ruggedised hardware for remote sites, and cost-optimised solutions that work within African budget realities.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-handshake"></i></div>
+        <div class="why-text">
+          <h4>End-to-End Accountability</h4>
+          <p>We design, procure, deploy, and manage. One throat to choke, one partner to trust. No finger-pointing between vendors — we own the outcome.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners-section">
+  <div class="partners-content">
+    <h3>Trusted Technology Partners</h3>
+    <div class="partners-grid">
+      <div class="partner-logo"><i class="fab fa-microsoft"></i> Microsoft</div>
+      <div class="partner-logo"><i class="fab fa-aws"></i> AWS</div>
+      <div class="partner-logo"><i class="fab fa-google"></i> Google Cloud</div>
+      <div class="partner-logo"><i class="fas fa-server"></i> Dell</div>
+      <div class="partner-logo"><i class="fas fa-laptop"></i> HP</div>
+      <div class="partner-logo"><i class="fas fa-desktop"></i> Lenovo</div>
+      <div class="partner-logo"><i class="fas fa-network-wired"></i> Cisco</div>
+      <div class="partner-logo"><i class="fas fa-shield-alt"></i> Fortinet</div>
+      <div class="partner-logo"><i class="fas fa-cloud"></i> VMware</div>
+      <div class="partner-logo"><i class="fas fa-database"></i> Veeam</div>
+      <div class="partner-logo"><i class="fas fa-lock"></i> Sophos</div>
+      <div class="partner-logo"><i class="fas fa-wifi"></i> Ubiquiti</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="cases-section">
+  <div class="cases-content">
+    <div class="section-header">
+      <h2>Success Stories</h2>
+      <p>Real outcomes from real deployments. See how we have transformed technology infrastructure for organisations across Southern Africa.</p>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card">
+        <div class="case-image" style="background-image:url('https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80')">
+          <span class="case-tag">Education</span>
+        </div>
+        <div class="case-body">
+          <h4>Free State Department of Education</h4>
+          <p>Deployed 2,500 student devices across 45 schools with full device management, content filtering, and educator training programme.</p>
+          <div class="case-stat">
+            <div><h5>2,500</h5><p>Devices Deployed</p></div>
+            <div><h5>45</h5><p>Schools Connected</p></div>
+            <div><h5>100%</h5><p>Teacher Training</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-image" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80')">
+          <span class="case-tag">Corporate</span>
+        </div>
+        <div class="case-body">
+          <h4>Major Mining House — Cloud Migration</h4>
+          <p>Migrated 800+ users from on-premise Exchange to Microsoft 365 with zero downtime, plus full SharePoint and Teams deployment.</p>
+          <div class="case-stat">
+            <div><h5>800+</h5><p>Users Migrated</p></div>
+            <div><h5>0</h5><p>Hours Downtime</p></div>
+            <div><h5>40%</h5><p>Cost Reduction</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-image" style="background-image:url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=800&q=80')">
+          <span class="case-tag">Government</span>
+        </div>
+        <div class="case-body">
+          <h4>Municipal Data Centre Modernisation</h4>
+          <p>Complete data centre refresh with hyperconverged infrastructure, next-gen firewall, and 24/7 managed security operations.</p>
+          <div class="case-stat">
+            <div><h5>99.9%</h5><p>Uptime Achieved</p></div>
+            <div><h5>60%</h5><p>Power Savings</p></div>
+            <div><h5>ISO</h5><p>27001 Compliant</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-card">
+    <h2>Ready to Modernise Your Technology?</h2>
+    <p>Book a complimentary IT infrastructure assessment. Our engineers will audit your current environment and deliver a roadmap for optimisation — at no cost.</p>
+    <div class="cta-buttons">
+      <a href="contact.html" class="cta-btn cta-btn-large">Book Free Assessment</a>
+      <a href="contact.html" class="hero-btn-outline" style="padding:1rem 2.5rem;font-size:1rem">Request a Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Ivy Africa" style="filter:brightness(0) invert(1);height:36px" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <span class="logo-text" style="display:none;color:var(--white)">Ivy Africa</span>
+      </a>
+      <p>Technology Solutions & Certifications built for Africa. Empowering organisations and individuals across Southern Africa since 2016.</p>
+      <div class="bee-badge"><i class="fas fa-check-circle"></i> 100% Black Owned — BEE Level 1</div>
+    </div>
+    <div class="footer-col">
+      <h4>Divisions</h4>
+      <a href="training.html">Technology Solutions & Certifications</a>
+      <a href="technology.html">Technology Solutions</a>
+      <a href="education.html">Education</a>
+      <a href="smme.html">SMME Support</a>
+      <a href="consultancy.html">Consultancy</a>
+      <a href="innovation.html">Innovation Lab</a>
+      <a href="ai.html">AI & Emerging Tech</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="careers.html">Careers</a>
+      <a href="news.html">News & Blog</a>
+      <a href="partners.html">Partners</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:info@ivyafrica.co.za"><i class="far fa-envelope" style="margin-right:0.5rem"></i> info@ivyafrica.co.za</a>
+      <a href="tel:+27514834567"><i class="fas fa-phone" style="margin-right:0.5rem"></i> +27 51 483 4567</a>
+      <a href="#"><i class="fas fa-map-marker-alt" style="margin-right:0.5rem"></i> Bloemfontein, Free State</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Ivy Africa. All rights reserved. Founded 2016.</p>
+    <div class="footer-social">
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== SCROLL PROGRESS =====
+const progressBar = document.getElementById('progressBar');
+const progressDot = document.getElementById('progressDot');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+  progressBar.style.height = progress + '%';
+  progressDot.style.top = progress + '%';
+});
+
+// ===== HEADER & TOP BAR SCROLL =====
+const header = document.getElementById('header');
+const topBar = document.getElementById('topBar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    header.classList.add('scrolled');
+    topBar.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+    topBar.classList.remove('scrolled');
+  }
+});
+
+// ===== ANIMATED COUNTERS =====
+const counters = document.querySelectorAll('.counter');
+const observerOptions = { threshold: 0.5 };
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const counter = entry.target;
+      const target = parseInt(counter.dataset.target);
+      const duration = 2000;
+      const step = target / (duration / 16);
+      let current = 0;
+
+      const updateCounter = () => {
+        current += step;
+        if (current < target) {
+          counter.textContent = Math.floor(current).toLocaleString();
+          requestAnimationFrame(updateCounter);
+        } else {
+          counter.textContent = target.toLocaleString() + (target === 99 ? '.9%' : target === 50 ? 'M+' : '+');
+        }
+      };
+      updateCounter();
+      counterObserver.unobserve(counter);
+    }
+  });
+}, observerOptions);
+
+counters.forEach(counter => counterObserver.observe(counter));
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>

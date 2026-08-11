@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education | Ivy Africa</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root { --green:#0d8a5e; --green-light:#10b981; --green-glow:rgba(13,138,94,0.3); --navy:#0a1628; --navy-light:#111d32; --white:#fff; --off-white:#f8fafc; --gray-100:#f1f5f9; --gray-200:#e2e8f0; --gray-400:#94a3b8; --gray-600:#475569; --gray-800:#1e293b; --expo:cubic-bezier(0.16,1,0.3,1); }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Open Sans',sans-serif; background:var(--white); color:var(--gray-800); line-height:1.6; overflow-x:hidden; }
+.top-bar { position:fixed; top:0; left:0; right:0; height:40px; background:var(--navy); z-index:1001; display:flex; align-items:center; justify-content:space-between; padding:0 3rem; font-size:0.75rem; }
+.top-bar a { color:var(--gray-400); text-decoration:none; display:flex; align-items:center; gap:0.4rem; }
+.top-bar-left, .top-bar-right { display:flex; align-items:center; gap:1rem; }
+.header { position:fixed; top:40px; left:0; right:0; height:80px; background:transparent; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:0 3rem; transition:all 0.5s var(--expo); }
+.header.scrolled { top:0; height:64px; background:rgba(10,22,40,0.95); backdrop-filter:blur(20px); }
+.logo { display:flex; align-items:center; gap:0.75rem; text-decoration:none; }
+.logo-img { width:40px; height:40px; background:var(--green); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:18px; }
+.logo-text { font-size:1.5rem; font-weight:700; color:var(--white); }
+.nav { display:flex; align-items:center; gap:2.5rem; }
+.nav-link { color:var(--white); text-decoration:none; font-size:0.875rem; font-weight:500; position:relative; padding:0.5rem 0; }
+.nav-link::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--green); transition:width 0.4s var(--expo); }
+.nav-link:hover::after { width:100%; }
+.cta-btn { background:var(--green); color:var(--white); padding:0.6rem 1.5rem; border-radius:100px; text-decoration:none; font-size:0.875rem; font-weight:600; transition:all 0.4s var(--expo); }
+.cta-btn:hover { background:var(--green-light); box-shadow:0 10px 40px var(--green-glow); }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span { width:24px; height:2px; background:var(--white); }
+@media(max-width:1024px){ .hamburger{display:flex;} .nav{display:none;} .header,.top-bar{padding:0 1.5rem;} }
+@media(max-width:768px){ .top-bar{display:none;} .header{top:0;} }
+
+.hero { min-height:60vh; background:var(--navy); position:relative; display:flex; align-items:center; padding:140px 3rem 80px; overflow:hidden; }
+.hero-bg { position:absolute; inset:0; background-image:url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1920&q=80'); background-size:cover; background-position:center; filter:brightness(0.25); }
+.hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 30% 50%,rgba(13,138,94,0.2) 0%,transparent 50%); z-index:1; }
+.hero-content { position:relative; z-index:2; max-width:750px; }
+.hero-badge { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(13,138,94,0.15); border:1px solid rgba(13,138,94,0.3); color:var(--green-light); padding:0.4rem 1rem; border-radius:100px; font-size:0.8rem; font-weight:600; margin-bottom:1.5rem; }
+.hero h1 { font-size:clamp(2.5rem,5vw,4rem); font-weight:700; color:var(--white); line-height:1.1; margin-bottom:1.5rem; }
+.hero h1 span { color:var(--green-light); }
+.hero p { font-size:1.125rem; color:var(--gray-400); max-width:600px; margin-bottom:2rem; }
+
+.section-header { text-align:center; margin-bottom:4rem; }
+.section-header h2 { font-size:2.5rem; font-weight:700; color:var(--navy); margin-bottom:1rem; }
+.section-header p { color:var(--gray-600); font-size:1.1rem; max-width:600px; margin:0 auto; }
+
+.offerings-section { padding:6rem 3rem; background:var(--white); }
+.offerings-content { max-width:1200px; margin:0 auto; }
+.offerings-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.offering-card { background:var(--white); border:1px solid var(--gray-200); border-radius:20px; overflow:hidden; transition:all 0.5s var(--expo); }
+.offering-card:hover { transform:translateY(-8px); box-shadow:0 25px 50px -12px rgba(0,0,0,0.12); border-color:transparent; }
+.offering-img { height:200px; background-size:cover; background-position:center; position:relative; }
+.offering-img::after { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(10,22,40,0.8) 0%,transparent 60%); }
+.offering-tag { position:absolute; top:1rem; left:1rem; padding:0.35rem 0.75rem; background:var(--green); color:white; border-radius:100px; font-size:0.7rem; font-weight:700; z-index:2; }
+.offering-body { padding:1.5rem; }
+.offering-body h3 { font-size:1.1rem; font-weight:700; color:var(--navy); margin-bottom:0.5rem; }
+.offering-body p { font-size:0.875rem; color:var(--gray-600); margin-bottom:1rem; }
+.offering-body a { color:var(--green); text-decoration:none; font-size:0.85rem; font-weight:600; }
+
+.programmes-section { padding:6rem 3rem; background:var(--off-white); }
+.programmes-content { max-width:1200px; margin:0 auto; }
+.programmes-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; margin-top:3rem; }
+.programme-card { display:flex; gap:1.5rem; padding:2rem; background:var(--white); border-radius:16px; border:1px solid var(--gray-200); transition:all 0.4s var(--expo); }
+.programme-card:hover { transform:translateY(-4px); box-shadow:0 15px 30px rgba(0,0,0,0.08); }
+.prog-icon { width:56px; height:56px; min-width:56px; border-radius:14px; background:var(--green); display:flex; align-items:center; justify-content:center; color:white; font-size:1.25rem; }
+.prog-text h4 { font-size:1.1rem; font-weight:700; color:var(--navy); margin-bottom:0.5rem; }
+.prog-text p { font-size:0.875rem; color:var(--gray-600); }
+.prog-text a { color:var(--green); text-decoration:none; font-size:0.85rem; font-weight:600; }
+
+.stats-section { padding:5rem 3rem; background:var(--navy); position:relative; overflow:hidden; }
+.stats-section::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 0%,rgba(13,138,94,0.15) 0%,transparent 60%); }
+.stats-content { position:relative; z-index:2; max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; }
+.stat-item { text-align:center; }
+.stat-item h3 { font-size:3rem; font-weight:800; color:var(--green-light); line-height:1; margin-bottom:0.5rem; }
+.stat-item p { color:var(--gray-400); font-size:0.9rem; font-weight:600; }
+
+.cta-section { padding:6rem 3rem; background:var(--white); }
+.cta-card { max-width:900px; margin:0 auto; background:var(--navy); border-radius:24px; padding:4rem; text-align:center; position:relative; overflow:hidden; }
+.cta-card::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 50%,rgba(13,138,94,0.2) 0%,transparent 70%); }
+.cta-card h2 { font-size:2.5rem; font-weight:700; color:var(--white); margin-bottom:1rem; position:relative; z-index:2; }
+.cta-card p { color:var(--gray-400); font-size:1.1rem; margin-bottom:2rem; position:relative; z-index:2; }
+.cta-buttons { display:flex; gap:1rem; justify-content:center; position:relative; z-index:2; flex-wrap:wrap; }
+.hero-btn-outline { background:transparent; color:var(--white); padding:0.75rem 2rem; border-radius:100px; border:1px solid rgba(255,255,255,0.3); text-decoration:none; font-size:0.9rem; font-weight:600; transition:all 0.4s var(--expo); display:inline-flex; align-items:center; gap:0.5rem; }
+.hero-btn-outline:hover { background:var(--white); color:var(--navy); }
+
+.footer { background:var(--navy); padding:4rem 3rem 2rem; }
+.footer-grid { display:grid; grid-template-columns:2fr repeat(3,1fr); gap:3rem; max-width:1200px; margin:0 auto 3rem; }
+.footer-brand p { color:var(--gray-400); font-size:0.9rem; margin-top:1rem; }
+.bee-badge { display:inline-flex; gap:0.5rem; margin-top:1rem; padding:0.4rem 1rem; background:rgba(13,138,94,0.15); border:1px solid rgba(13,138,94,0.3); border-radius:100px; font-size:0.75rem; color:var(--green-light); font-weight:600; }
+.footer-col h4 { color:var(--white); font-size:0.9rem; font-weight:600; margin-bottom:1.5rem; text-transform:uppercase; }
+.footer-col a { display:block; color:var(--gray-400); text-decoration:none; font-size:0.875rem; padding:0.4rem 0; }
+.footer-bottom { max-width:1200px; margin:0 auto; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.05); display:flex; justify-content:space-between; color:var(--gray-600); font-size:0.8rem; }
+
+@media(max-width:1024px){ .offerings-grid{grid-template-columns:repeat(2,1fr);} .programmes-grid{grid-template-columns:1fr;} .stats-content{grid-template-columns:repeat(2,1fr);} .footer-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:768px){ .hero{padding:120px 1.5rem 60px;} .offerings-section{padding:4rem 1.5rem;} .offerings-grid{grid-template-columns:1fr;} .programmes-section{padding:4rem 1.5rem;} .stats-content{grid-template-columns:1fr 1fr;} .cta-section{padding:4rem 1.5rem;} .cta-card{padding:2.5rem 1.5rem;} .footer{padding:3rem 1.5rem 1.5rem;} .footer-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div class="top-bar-left">
+    <a href="index.html"><i class="fas fa-home"></i></a>
+    <a href="careers.html">Careers</a>
+    <a href="news.html">News</a>
+  </div>
+</div>
+<header class="header" id="header">
+  <a href="index.html" class="logo"><div class="logo-img">IA</div><span class="logo-text">Ivy Africa</span></a>
+  <nav class="nav">
+    <a class="nav-link" href="training.html">Training</a>
+    <a class="nav-link" href="technology.html">Technology</a>
+    <a class="nav-link" href="education.html">Education</a>
+    <a class="nav-link" href="smme.html">SMME</a>
+    <a class="nav-link" href="consultancy.html">Consultancy</a>
+    <a class="nav-link" href="innovation.html">Innovation</a>
+    <a class="nav-link" href="ai.html">AI</a>
+    <a href="contact.html" class="cta-btn">Get in Touch</a>
+  </nav>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-graduation-cap"></i> Education Division</div>
+    <h1>Transforming Education Through <span>Technology</span></h1>
+    <p>From smart campuses to digital classrooms — we equip schools, colleges, and universities across Southern Africa with the technology and skills to prepare learners for the 4IR economy.</p>
+    <a href="contact.html" class="cta-btn">Enquire About Education Solutions</a>
+  </div>
+</section>
+
+<section class="offerings-section">
+  <div class="offerings-content">
+    <div class="section-header">
+      <h2>Our Education Solutions</h2>
+      <p>End-to-end technology and training solutions for every level of education.</p>
+    </div>
+    <div class="offerings-grid">
+      <div class="offering-card">
+        <div class="offering-img" style="background-image:url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=80')"><span class="offering-tag">K12 Schools</span></div>
+        <div class="offering-body">
+          <h3>Smart Campus Solutions</h3>
+          <p>Digital classrooms, student device programmes, Wi-Fi infrastructure, and learning management systems for primary and secondary schools.</p>
+          <a href="contact.html">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="offering-card">
+        <div class="offering-img" style="background-image:url('https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80')"><span class="offering-tag">TVET Colleges</span></div>
+        <div class="offering-body">
+          <h3>TVET Digital Transformation</h3>
+          <p>Industry-aligned IT labs, certification programmes, and campus-wide connectivity for technical and vocational colleges.</p>
+          <a href="contact.html">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="offering-card">
+        <div class="offering-img" style="background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80')"><span class="offering-tag">Higher Education</span></div>
+        <div class="offering-body">
+          <h3>University Technology Partnerships</h3>
+          <p>Research computing, campus networks, cybersecurity frameworks, and staff certification programmes for universities.</p>
+          <a href="contact.html">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="programmes-section">
+  <div class="programmes-content">
+    <div class="section-header">
+      <h2>Educator Development Programmes</h2>
+      <p>SACE-aligned professional development that earns CPTD points while building real digital skills.</p>
+    </div>
+    <div class="programmes-grid">
+      <div class="programme-card">
+        <div class="prog-icon"><i class="fas fa-laptop"></i></div>
+        <div class="prog-text">
+          <h4>ICT Integration in the Classroom</h4>
+          <p>3-day workshop. Practical strategies for integrating technology into teaching and learning. SACE CPTD: 15 points.</p>
+          <a href="training.html">View Course <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="programme-card">
+        <div class="prog-icon"><i class="fas fa-book-reader"></i></div>
+        <div class="prog-text">
+          <h4>Digital Literacy for Educators</h4>
+          <p>2-day intensive. Online safety, digital citizenship, productivity tools, and content creation. SACE CPTD: 10 points.</p>
+          <a href="training.html">View Course <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="programme-card">
+        <div class="prog-icon"><i class="fas fa-robot"></i></div>
+        <div class="prog-text">
+          <h4>Coding & Robotics in Education</h4>
+          <p>4-day hands-on programme. Scratch, Python, micro:bit, and robotics kits for the classroom. SACE CPTD: 20 points.</p>
+          <a href="training.html">View Course <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="programme-card">
+        <div class="prog-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+        <div class="prog-text">
+          <h4>Educator Professional Development</h4>
+          <p>3-day leadership programme. Assessment strategies, inclusive education, and technology adoption. SACE CPTD: 15 points.</p>
+          <a href="training.html">View Course <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="stats-content">
+    <div class="stat-item"><h3>45+</h3><p>Schools Equipped</p></div>
+    <div class="stat-item"><h3>2,500+</h3><p>Student Devices</p></div>
+    <div class="stat-item"><h3>500+</h3><p>Educators Trained</p></div>
+    <div class="stat-item"><h3>100%</h3><p>SACE Aligned</p></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-card">
+    <h2>Ready to Transform Your Institution?</h2>
+    <p>Book a free consultation with our education team. We will assess your technology needs and design a roadmap for your digital transformation.</p>
+    <div class="cta-buttons">
+      <a href="contact.html" class="cta-btn" style="padding:1rem 2.5rem;font-size:1rem">Book a Consultation</a>
+      <a href="training.html" class="hero-btn-outline" style="padding:1rem 2.5rem;font-size:1rem">View All Courses</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><div class="logo-img">IA</div><span class="logo-text">Ivy Africa</span></a>
+      <p>Technology Solutions & Certifications built for Africa.</p>
+      <div class="bee-badge"><i class="fas fa-check-circle"></i> 100% Black Owned — BEE Level 1</div>
+    </div>
+    <div class="footer-col">
+      <h4>Divisions</h4>
+      <a href="training.html">Training</a><a href="technology.html">Technology</a><a href="education.html">Education</a>
+      <a href="smme.html">SMME</a><a href="consultancy.html">Consultancy</a><a href="innovation.html">Innovation</a><a href="ai.html">AI</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About</a><a href="careers.html">Careers</a><a href="news.html">News</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:info@ivyafrica.co.za">info@ivyafrica.co.za</a>
+      <a href="tel:+27514834567">+27 51 483 4567</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2026 Ivy Africa. All rights reserved.</p></div>
+</footer>
+<script>
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>{ if(window.scrollY>50)header.classList.add('scrolled'); else header.classList.remove('scrolled'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Ivy Africa</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root { --green:#0d8a5e; --green-light:#10b981; --navy:#0a1628; --white:#fff; --off-white:#f8fafc; --gray-100:#f1f5f9; --gray-200:#e2e8f0; --gray-400:#94a3b8; --gray-600:#475569; --gray-800:#1e293b; --expo:cubic-bezier(0.16,1,0.3,1); }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Open Sans',sans-serif; background:var(--white); color:var(--gray-800); line-height:1.6; }
+.top-bar { position:fixed; top:0; left:0; right:0; height:40px; background:var(--navy); z-index:1001; display:flex; align-items:center; justify-content:space-between; padding:0 3rem; font-size:0.75rem; }
+.top-bar a { color:var(--gray-400); text-decoration:none; display:flex; align-items:center; gap:0.4rem; }
+.top-bar-left, .top-bar-right { display:flex; align-items:center; gap:1rem; }
+.header { position:fixed; top:40px; left:0; right:0; height:80px; background:transparent; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:0 3rem; transition:all 0.5s var(--expo); }
+.header.scrolled { top:0; height:64px; background:rgba(10,22,40,0.95); backdrop-filter:blur(20px); }
+.logo { display:flex; align-items:center; gap:0.75rem; text-decoration:none; }
+.logo-img { width:40px; height:40px; background:var(--green); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:18px; }
+.logo-text { font-size:1.5rem; font-weight:700; color:var(--white); }
+.nav { display:flex; align-items:center; gap:2.5rem; }
+.nav-link { color:var(--white); text-decoration:none; font-size:0.875rem; font-weight:500; }
+.cta-btn { background:var(--green); color:var(--white); padding:0.6rem 1.5rem; border-radius:100px; text-decoration:none; font-size:0.875rem; font-weight:600; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span { width:24px; height:2px; background:var(--white); }
+@media(max-width:1024px){ .hamburger{display:flex;} .nav{display:none;} .header,.top-bar{padding:0 1.5rem;} }
+@media(max-width:768px){ .top-bar{display:none;} .header{top:0;} }
+
+.hero { min-height:50vh; background:var(--navy); display:flex; align-items:center; padding:140px 3rem 80px; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 20% 50%,rgba(13,138,94,0.15) 0%,transparent 50%); }
+.hero-content { position:relative; z-index:2; max-width:700px; }
+.hero h1 { font-size:clamp(2rem,4vw,3.5rem); font-weight:700; color:var(--white); margin-bottom:1rem; }
+.hero h1 span { color:var(--green-light); }
+.hero p { color:var(--gray-400); font-size:1.1rem; }
+
+.contact-section { padding:6rem 3rem; background:var(--white); }
+.contact-content { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+.contact-info h2 { font-size:2rem; font-weight:700; color:var(--navy); margin-bottom:1rem; }
+.contact-info p { color:var(--gray-600); margin-bottom:2rem; }
+.contact-detail { display:flex; gap:1rem; margin-bottom:1.5rem; align-items:flex-start; }
+.contact-detail i { width:48px; height:48px; background:var(--green); color:white; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+.contact-detail h4 { font-size:1rem; font-weight:700; color:var(--navy); margin-bottom:0.25rem; }
+.contact-detail p, .contact-detail a { color:var(--gray-600); font-size:0.9rem; text-decoration:none; }
+.contact-detail a:hover { color:var(--green); }
+
+.contact-form { background:var(--off-white); border-radius:20px; padding:2.5rem; border:1px solid var(--gray-200); }
+.contact-form h3 { font-size:1.25rem; font-weight:700; color:var(--navy); margin-bottom:1.5rem; }
+.form-group { margin-bottom:1.25rem; }
+.form-group label { display:block; font-size:0.85rem; font-weight:600; color:var(--gray-800); margin-bottom:0.5rem; }
+.form-group input, .form-group select, .form-group textarea {
+  width:100%; padding:0.75rem 1rem; border:1px solid var(--gray-200); border-radius:10px;
+  font-family:'Open Sans',sans-serif; font-size:0.9rem; outline:none; transition:all 0.3s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(13,138,94,0.1); }
+.form-group textarea { min-height:120px; resize:vertical; }
+.submit-btn { width:100%; background:var(--green); color:white; padding:1rem; border:none; border-radius:100px; font-size:1rem; font-weight:700; cursor:pointer; transition:all 0.3s; }
+.submit-btn:hover { background:var(--green-light); box-shadow:0 10px 30px rgba(13,138,94,0.3); }
+
+.footer { background:var(--navy); padding:4rem 3rem 2rem; }
+.footer-grid { display:grid; grid-template-columns:2fr repeat(3,1fr); gap:3rem; max-width:1200px; margin:0 auto 3rem; }
+.footer-brand p { color:var(--gray-400); font-size:0.9rem; margin-top:1rem; }
+.bee-badge { display:inline-flex; gap:0.5rem; margin-top:1rem; padding:0.4rem 1rem; background:rgba(13,138,94,0.15); border:1px solid rgba(13,138,94,0.3); border-radius:100px; font-size:0.75rem; color:var(--green-light); font-weight:600; }
+.footer-col h4 { color:var(--white); font-size:0.9rem; font-weight:600; margin-bottom:1.5rem; text-transform:uppercase; }
+.footer-col a { display:block; color:var(--gray-400); text-decoration:none; font-size:0.875rem; padding:0.4rem 0; }
+.footer-bottom { max-width:1200px; margin:0 auto; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.05); display:flex; justify-content:space-between; color:var(--gray-600); font-size:0.8rem; }
+
+@media(max-width:768px){ .contact-content{grid-template-columns:1fr;gap:2rem;} .contact-section{padding:4rem 1.5rem;} .footer-grid{grid-template-columns:1fr;} .hero{padding:120px 1.5rem 60px;} }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div class="top-bar-left">
+    <a href="index.html"><i class="fas fa-home"></i></a>
+    <a href="careers.html">Careers</a>
+    <a href="news.html">News</a>
+  </div>
+</div>
+<header class="header" id="header">
+  <a href="index.html" class="logo"><div class="logo-img">IA</div><span class="logo-text">Ivy Africa</span></a>
+  <nav class="nav">
+    <a class="nav-link" href="training.html">Training</a>
+    <a class="nav-link" href="technology.html">Technology</a>
+    <a class="nav-link" href="education.html">Education</a>
+    <a class="nav-link" href="smme.html">SMME</a>
+    <a class="nav-link" href="consultancy.html">Consultancy</a>
+    <a class="nav-link" href="innovation.html">Innovation</a>
+    <a class="nav-link" href="ai.html">AI</a>
+    <a href="contact.html" class="cta-btn">Contact</a>
+  </nav>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Let's Build Something <span>Great Together</span></h1>
+    <p>Whether you need training, technology infrastructure, or strategic advice — our team is ready to help.</p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="contact-content">
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p>Reach out to our team for enquiries, quotes, partnerships, or just to say hello. We typically respond within 24 hours.</p>
+      <div class="contact-detail">
+        <i class="fas fa-map-marker-alt"></i>
+        <div><h4>Head Office</h4><p>18A Donald Murray Avenue<br>Park West, Bloemfontein<br>Free State, South Africa</p></div>
+      </div>
+      <div class="contact-detail">
+        <i class="fas fa-phone"></i>
+        <div><h4>Phone</h4><a href="tel:+27514834567">+27 51 483 4567</a></div>
+      </div>
+      <div class="contact-detail">
+        <i class="fas fa-envelope"></i>
+        <div><h4>Email</h4><a href="mailto:info@ivyafrica.co.za">info@ivyafrica.co.za</a></div>
+      </div>
+      <div class="contact-detail">
+        <i class="fas fa-clock"></i>
+        <div><h4>Business Hours</h4><p>Mon – Fri: 08:00 – 17:00 SAST</p></div>
+      </div>
+      <div style="margin-top:2rem; padding:1.5rem; background:var(--gray-100); border-radius:12px;">
+        <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.5rem;">
+          <span style="font-size:1.5rem;">🇿🇦</span>
+          <h4 style="font-size:1rem; color:var(--navy); font-weight:700;">100% Black Owned</h4>
+        </div>
+        <p style="font-size:0.85rem; color:var(--gray-600); margin:0;">BEE Level 1 Certified. Maximum procurement preference points for government and corporate clients.</p>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Send us a Message</h3>
+      <form action="#" method="POST">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="you@company.co.za" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="+27 __ ___ ____">
+        </div>
+        <div class="form-group">
+          <label>I'm Interested In</label>
+          <select name="interest" required>
+            <option value="">Select an option</option>
+            <option value="training">Training & Certifications</option>
+            <option value="technology">Technology Solutions</option>
+            <option value="education">Education Services</option>
+            <option value="smme">SMME Support</option>
+            <option value="consultancy">Consultancy</option>
+            <option value="innovation">Innovation Lab</option>
+            <option value="ai">AI & Emerging Tech</option>
+            <option value="partnership">Partnership Opportunity</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea name="message" placeholder="Tell us about your project or enquiry..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message <i class="fas fa-paper-plane" style="margin-left:0.5rem;"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><div class="logo-img">IA</div><span class="logo-text">Ivy Africa</span></a>
+      <p>Technology Solutions & Certifications built for Africa.</p>
+      <div class="bee-badge"><i class="fas fa-check-circle"></i> 100% Black Owned — BEE Level 1</div>
+    </div>
+    <div class="footer-col">
+      <h4>Divisions</h4>
+      <a href="training.html">Training</a><a href="technology.html">Technology</a><a href="education.html">Education</a>
+      <a href="smme.html">SMME</a><a href="consultancy.html">Consultancy</a><a href="innovation.html">Innovation</a><a href="ai.html">AI</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About</a><a href="careers.html">Careers</a><a href="news.html">News</a><a href="partners.html">Partners</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">POPIA Compliance</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2026 Ivy Africa. All rights reserved.</p></div>
+</footer>
+<script>
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>{ if(window.scrollY>50)header.classList.add('scrolled'); else header.classList.remove('scrolled'); });
+</script>
+</body>
+</html>

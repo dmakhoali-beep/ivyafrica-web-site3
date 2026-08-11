@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ivy Africa | Technology Solutions & Certifications for Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --green: #0d8a5e; --green-light: #10b981; --green-glow: rgba(13,138,94,0.3);
+  --navy: #0a1628; --navy-light: #111d32; --white: #ffffff; --off-white: #f8fafc;
+  --gray-100: #f1f5f9; --gray-200: #e2e8f0; --gray-400: #94a3b8; --gray-600: #475569; --gray-800: #1e293b;
+  --expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Open Sans', sans-serif; background: var(--white); color: var(--gray-800); line-height: 1.6; overflow-x: hidden; }
+
+/* Header */
+.top-bar { position: fixed; top: 0; left: 0; right: 0; height: 40px; background: var(--navy); z-index: 1001; display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; font-size: 0.75rem; }
+.top-bar a { color: var(--gray-400); text-decoration: none; transition: color 0.3s; display: flex; align-items: center; gap: 0.4rem; }
+.top-bar a:hover { color: var(--green-light); }
+.top-bar-left, .top-bar-right { display: flex; align-items: center; gap: 1rem; }
+.live-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.2)} }
+
+.header { position: fixed; top: 40px; left: 0; right: 0; height: 80px; background: transparent; z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; transition: all 0.5s var(--expo); }
+.header.scrolled { top: 0; height: 64px; background: rgba(10,22,40,0.95); backdrop-filter: blur(20px); }
+.logo { display: flex; align-items: center; gap: 0.75rem; }
+.logo-img { width: 40px; height: 40px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 18px; }
+.logo-text { font-size: 1.5rem; font-weight: 700; color: var(--white); letter-spacing: -0.5px; }
+.nav { display: flex; align-items: center; gap: 2.5rem; }
+.nav-link { color: var(--white); text-decoration: none; font-size: 0.875rem; font-weight: 500; position: relative; padding: 0.5rem 0; transition: color 0.3s; }
+.nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--green); transition: width 0.4s var(--expo); }
+.nav-link:hover::after { width: 100%; }
+.cta-btn { background: var(--green); color: var(--white); padding: 0.6rem 1.5rem; border-radius: 100px; text-decoration: none; font-size: 0.875rem; font-weight: 600; transition: all 0.4s var(--expo); border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; }
+.cta-btn:hover { background: var(--green-light); box-shadow: 0 10px 40px var(--green-glow); transform: translateY(-2px); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 2px; background: var(--white); }
+@media (max-width: 1024px) { .hamburger { display: flex; } .nav { display: none; } .header, .top-bar { padding: 0 1.5rem; } }
+@media (max-width: 768px) { .top-bar { display: none; } .header { top: 0; } }
+
+/* Hero */
+.hero { min-height: 100vh; background: var(--navy); position: relative; display: flex; align-items: center; justify-content: center; padding: 140px 3rem 100px; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=80'); background-size: cover; background-position: center; filter: brightness(0.2); }
+.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(13,138,94,0.2) 0%, transparent 50%); z-index: 1; }
+.hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; }
+.hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(13,138,94,0.15); border: 1px solid rgba(13,138,94,0.3); color: var(--green-light); padding: 0.5rem 1.25rem; border-radius: 100px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 800; color: var(--white); line-height: 1.05; margin-bottom: 1.5rem; }
+.hero h1 span { color: var(--green-light); }
+.hero p { font-size: 1.25rem; color: var(--gray-400); max-width: 650px; margin: 0 auto 2.5rem; }
+.hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.hero-btn-outline { background: transparent; color: var(--white); padding: 0.75rem 2rem; border-radius: 100px; border: 1px solid rgba(255,255,255,0.3); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: all 0.4s var(--expo); display: inline-flex; align-items: center; gap: 0.5rem; }
+.hero-btn-outline:hover { background: var(--white); color: var(--navy); }
+
+/* SA Flag Badge */
+.sa-flag { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 0.5rem 1rem; border-radius: 100px; margin-top: 2rem; }
+.sa-flag span { font-size: 1.25rem; }
+.sa-flag p { color: var(--gray-400); font-size: 0.8rem; margin: 0; }
+
+/* Divisions Grid */
+.divisions-section { padding: 6rem 3rem; background: var(--white); }
+.divisions-content { max-width: 1200px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-header h2 { font-size: 2.5rem; font-weight: 700; color: var(--navy); margin-bottom: 1rem; }
+.section-header p { color: var(--gray-600); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+.divisions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.division-card { position: relative; border-radius: 20px; overflow: hidden; min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem; text-decoration: none; transition: all 0.5s var(--expo); border: 1px solid var(--gray-200); }
+.division-card-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.5); transition: transform 0.8s var(--expo), filter 0.5s; }
+.division-card:hover .division-card-bg { transform: scale(1.1); filter: brightness(0.4); }
+.division-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,22,40,0.95) 0%, rgba(10,22,40,0.5) 50%, transparent 100%); }
+.division-card-content { position: relative; z-index: 2; }
+.division-card-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--green); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem; margin-bottom: 1rem; box-shadow: 0 10px 30px var(--green-glow); }
+.division-card h3 { color: white; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+.division-card p { color: var(--gray-400); font-size: 0.9rem; margin-bottom: 1rem; }
+.division-card-arrow { color: var(--green-light); font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+
+/* Stats */
+.stats-section { padding: 5rem 3rem; background: var(--navy); position: relative; overflow: hidden; }
+.stats-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(13,138,94,0.15) 0%, transparent 60%); }
+.stats-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.stat-item { text-align: center; padding: 2rem; }
+.stat-item h3 { font-size: 3.5rem; font-weight: 800; color: var(--green-light); line-height: 1; margin-bottom: 0.5rem; }
+.stat-item p { color: var(--gray-400); font-size: 0.9rem; font-weight: 600; }
+
+/* Why */
+.why-section { padding: 6rem 3rem; background: var(--off-white); }
+.why-content { max-width: 1200px; margin: 0 auto; }
+.why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.why-card { display: flex; gap: 1.5rem; padding: 2rem; background: var(--white); border-radius: 16px; border: 1px solid var(--gray-200); transition: all 0.4s var(--expo); }
+.why-card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+.why-icon { width: 56px; height: 56px; min-width: 56px; border-radius: 14px; background: var(--green); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem; }
+.why-text h4 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+.why-text p { font-size: 0.875rem; color: var(--gray-600); }
+
+/* Partners */
+.partners-section { padding: 4rem 3rem; background: var(--navy); border-top: 1px solid rgba(255,255,255,0.05); }
+.partners-content { max-width: 1200px; margin: 0 auto; text-align: center; }
+.partners-content h3 { color: var(--gray-400); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2rem; }
+.partners-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2.5rem; }
+.partner-logo { color: var(--gray-600); font-size: 1.1rem; font-weight: 700; opacity: 0.6; transition: all 0.3s; display: flex; align-items: center; gap: 0.5rem; }
+.partner-logo:hover { opacity: 1; color: white; }
+
+/* CTA */
+.cta-section { padding: 6rem 3rem; background: var(--white); }
+.cta-card { max-width: 900px; margin: 0 auto; background: var(--navy); border-radius: 24px; padding: 4rem; text-align: center; position: relative; overflow: hidden; }
+.cta-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(13,138,94,0.2) 0%, transparent 70%); }
+.cta-card h2 { font-size: 2.5rem; font-weight: 700; color: white; margin-bottom: 1rem; position: relative; z-index: 2; }
+.cta-card p { color: var(--gray-400); font-size: 1.1rem; margin-bottom: 2rem; position: relative; z-index: 2; }
+.cta-buttons { display: flex; gap: 1rem; justify-content: center; position: relative; z-index: 2; flex-wrap: wrap; }
+
+/* Footer */
+.footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.05); padding: 4rem 3rem 2rem; }
+.footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 3rem; max-width: 1200px; margin: 0 auto 3rem; }
+.footer-brand p { color: var(--gray-400); font-size: 0.9rem; margin-top: 1rem; line-height: 1.7; }
+.bee-badge { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0.4rem 1rem; background: rgba(13,138,94,0.15); border: 1px solid rgba(13,138,94,0.3); border-radius: 100px; font-size: 0.75rem; color: var(--green-light); font-weight: 600; }
+.footer-col h4 { color: white; font-size: 0.9rem; font-weight: 600; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.footer-col a { display: block; color: var(--gray-400); text-decoration: none; font-size: 0.875rem; padding: 0.4rem 0; transition: color 0.3s; }
+.footer-col a:hover { color: var(--green-light); }
+.footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-bottom p { color: var(--gray-600); font-size: 0.8rem; }
+.footer-social { display: flex; gap: 1rem; }
+.footer-social a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--gray-400); text-decoration: none; transition: all 0.3s; }
+.footer-social a:hover { background: var(--green); border-color: var(--green); color: white; transform: translateY(-3px); }
+
+@media (max-width: 1024px) { .divisions-grid { grid-template-columns: repeat(2, 1fr); } .stats-content { grid-template-columns: repeat(2, 1fr); } .why-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 768px) { .hero { padding: 120px 1.5rem 80px; } .divisions-section { padding: 4rem 1.5rem; } .divisions-grid { grid-template-columns: 1fr; } .stats-content { grid-template-columns: 1fr 1fr; } .why-section { padding: 4rem 1.5rem; } .cta-section { padding: 4rem 1.5rem; } .cta-card { padding: 2.5rem 1.5rem; } .footer { padding: 3rem 1.5rem 1.5rem; } .footer-grid { grid-template-columns: 1fr; } .footer-brand { grid-column: 1 / -1; } }
+
+/* Scroll Progress */
+.scroll-progress {
+  position: fixed; left: 24px; top: 50%; transform: translateY(-50%);
+  width: 2px; height: 120px; background: var(--gray-200);
+  z-index: 999; border-radius: 2px;
+}
+.scroll-progress-bar { width: 100%; background: var(--green); border-radius: 2px; transition: height 0.1s linear; }
+.scroll-progress-dot {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 32px; height: 32px; background: var(--white);
+  border: 2px solid var(--green); border-radius: 50%;
+  box-shadow: 0 0 20px rgba(13,138,94,0.3);
+  display: flex; align-items: center; justify-content: center;
+  transition: top 0.1s linear;
+}
+.scroll-progress-dot img { width: 18px; height: 18px; object-fit: contain; }
+@media (max-width: 1024px) { .scroll-progress { display: none; } }
+
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress">
+  <div class="scroll-progress-bar" id="progressBar"></div>
+  <div class="scroll-progress-dot" id="progressDot">
+    <img src="image.png" alt="Ivy" onerror="this.style.display='none'">
+  </div>
+</div>
+
+
+<div class="top-bar">
+  <div class="top-bar-left">
+    <a href="#"><i class="fab fa-linkedin"></i></a>
+    <a href="#"><i class="fab fa-x-twitter"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="careers.html"><span class="live-dot"></span> Join Our Team</a>
+    <a href="news.html">News & Blog</a>
+  </div>
+  <div class="top-bar-right">
+    <a href="#" style="border:1px solid var(--gray-600);padding:0.25rem 0.75rem;border-radius:100px;"><i class="far fa-user"></i> Account</a>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <a href="index.html" class="logo">
+    <div class="logo-img">IA</div>
+    <span class="logo-text">Ivy Africa</span>
+  </a>
+  <nav class="nav">
+    <a class="nav-link" href="training.html">Training</a>
+    <a class="nav-link" href="technology.html">Technology</a>
+    <a class="nav-link" href="education.html">Education</a>
+    <a class="nav-link" href="smme.html">SMME</a>
+    <a class="nav-link" href="consultancy.html">Consultancy</a>
+    <a class="nav-link" href="innovation.html">Innovation</a>
+    <a class="nav-link" href="ai.html">AI & Emerging Tech</a>
+    <a href="contact.html" class="cta-btn">Get in Touch</a>
+  </nav>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-award"></i> 100% Black Owned — BEE Level 1 Certified</div>
+    <h1>Building Africa's <span>Digital Future</span></h1>
+    <p>Technology solutions, world-class certifications, and innovation programmes — designed for African conditions, delivered by African engineers. From Bloemfontein to Botswana, we power organisations across Southern Africa.</p>
+    <div class="hero-buttons">
+      <a href="#divisions" class="cta-btn">Explore Our Divisions</a>
+      <a href="contact.html" class="hero-btn-outline"><i class="fas fa-clipboard-check"></i> Free IT Assessment</a>
+    </div>
+    <div class="sa-flag"><span>🇿🇦</span><p>Proudly South African. Serving SA, Botswana & Namibia.</p></div>
+  </div>
+</section>
+
+<section class="divisions-section" id="divisions">
+  <div class="divisions-content">
+    <div class="section-header">
+      <h2>Seven Divisions. One Mission.</h2>
+      <p>Whatever your technology challenge — we have a division built to solve it.</p>
+    </div>
+    <div class="divisions-grid">
+      <a href="training.html" class="division-card">
+        <div class="division-card-bg" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80')"></div>
+        <div class="division-card-overlay"></div>
+        <div class="division-card-content">
+          <div class="division-card-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Technology Solutions & Certifications</h3>
+          <p>CompTIA, PECB, ISACA & SACE-aligned training. 49+ courses. 98% pass rate.</p>
+          <div class="division-card-arrow">Explore <i class="fas fa-arrow-right"></i></div>
+        </div>
+      </a>
+      <a href="technology.html" class="division-card">
+        <div class="division-card-bg" style="background-image:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80')"></div>
+        <div class="division-card-overlay"></div>
+        <div class="division-card-content">
+          <div class="division-card-icon"><i class="fas fa-server"></i></div>
+          <h3>Technology Solutions</h3>
+          <p>Hardware, cloud, cybersecurity, networking & managed services for enterprise.</p>
+          <div class="division-card-arrow">Explore <i class="fas fa-arrow-right"></i></div>
+        </div>
+      </a>
+      <a href="education.html" class="division-card">
+        <div class="division-card-bg" style="background-image:url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80')"></div>
+        <div class="division-card-overlay"></div>
+        <div class="division-card-content">
+          <div class="division-card-icon"><i class="fas fa-school"></i></div>
+          <h3>Education</h3>
+          <p>Smart campuses, digital classrooms, device programmes & educator development.</p>
+          <div class="division-card-arrow">Explore <i class="fas fa-arrow-right"></i></div>
+        </div>
+      </a>
+      <a href="smme.html" class="division-card">
+        <div class="division-card-bg" style="background-image:url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80')"></div>
+        <div class="division-card-overlay"></div>
+        <div class="division-card-content">
+          <div class="division-card-icon"><i class="fas fa-store"></i></div>
+          <h3>SMME Support</h3>
+          <p>Affordable technology packages, financing & growth programmes for small business.</p>
+          <div class="division-card-arrow">Explore <i class="fas fa-arrow-right"></i></div>
+        </div>
+      </a>
+      <a href="consultancy.html" class="division-card">
+        <div class="division-card-bg" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80')"></div>
+        <div class="division-card-overlay"></div>
+        <div class="division-card-content">
+          <div class="division-card-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Consultancy</h3>
+          <p>IT strategy, digital transformation, compliance & risk advisory services.</p>
+          <div class="division-card-arrow">Explore <i class="fas fa-arrow-right"></i></div>
+        </div>
+      </a>
+      <a href="innovation.html" class="division-card">
+        <div class="division-card-bg" style="background-image:url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80')"></div>
+        <div class="division-card-overlay"></div>
+        <div class="division-card-content">
+          <div class="division-card-icon"><i class="fas fa-flask"></i></div>
+          <h3>Innovation Lab</h3>
+          <p>R&D, prototyping, emerging tech pilots & university partnerships.</p>
+          <div class="division-card-arrow">Explore <i class="fas fa-arrow-right"></i></div>
+        </div>
+      </a>
+      <a href="ai.html" class="division-card" style="grid-column: 2">
+        <div class="division-card-bg" style="background-image:url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80')"></div>
+        <div class="division-card-overlay"></div>
+        <div class="division-card-content">
+          <div class="division-card-icon"><i class="fas fa-robot"></i></div>
+          <h3>AI & Emerging Tech</h3>
+          <p>Artificial intelligence, machine learning, automation & future skills.</p>
+          <div class="division-card-arrow">Explore <i class="fas fa-arrow-right"></i></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="stats-content">
+    <div class="stat-item"><h3>200+</h3><p>Organisations Served</p></div>
+    <div class="stat-item"><h3>49+</h3><p>Certification Courses</p></div>
+    <div class="stat-item"><h3>98%</h3><p>Training Pass Rate</p></div>
+    <div class="stat-item"><h3>Since 2016</h3><p>Years of Excellence</p></div>
+  </div>
+</section>
+
+<section class="why-section">
+  <div class="why-content">
+    <div class="section-header">
+      <h2>Why Ivy Africa?</h2>
+      <p>We are not a vendor. We are a strategic partner invested in your success.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-award"></i></div>
+        <div class="why-text"><h4>BEE Level 1 — 100% Black Owned</h4><p>Maximum procurement preference points. Full verification. Transparent ownership.</p></div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="why-text"><h4>Deep Local Presence</h4><p>Bloemfontein HQ. All 9 provinces. Botswana & Namibia. We understand African conditions.</p></div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-users"></i></div>
+        <div class="why-text"><h4>Certified Experts</h4><p>Microsoft, Cisco, VMware, CompTIA & Fortinet certified engineers and instructors.</p></div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-handshake"></i></div>
+        <div class="why-text"><h4>End-to-End Accountability</h4><p>We design, procure, deploy, train, and manage. One partner. One outcome.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="partners-section">
+  <div class="partners-content">
+    <h3>Trusted Technology Partners</h3>
+    <div class="partners-grid">
+      <div class="partner-logo"><i class="fab fa-microsoft"></i> Microsoft</div>
+      <div class="partner-logo"><i class="fab fa-aws"></i> AWS</div>
+      <div class="partner-logo"><i class="fab fa-google"></i> Google</div>
+      <div class="partner-logo"><i class="fas fa-server"></i> Dell</div>
+      <div class="partner-logo"><i class="fas fa-laptop"></i> HP</div>
+      <div class="partner-logo"><i class="fas fa-desktop"></i> Lenovo</div>
+      <div class="partner-logo"><i class="fas fa-network-wired"></i> Cisco</div>
+      <div class="partner-logo"><i class="fas fa-shield-alt"></i> Fortinet</div>
+      <div class="partner-logo"><i class="fas fa-cloud"></i> VMware</div>
+      <div class="partner-logo"><i class="fas fa-database"></i> Veeam</div>
+      <div class="partner-logo"><i class="fas fa-lock"></i> Sophos</div>
+      <div class="partner-logo"><i class="fas fa-wifi"></i> Ubiquiti</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-card">
+    <h2>Ready to Transform Your Organisation?</h2>
+    <p>Book a complimentary consultation with our team. No obligation — just expert advice on your technology journey.</p>
+    <div class="cta-buttons">
+      <a href="contact.html" class="cta-btn" style="padding:1rem 2.5rem;font-size:1rem">Book a Consultation</a>
+      <a href="contact.html" class="hero-btn-outline" style="padding:1rem 2.5rem;font-size:1rem">Request a Quote</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><div class="logo-img">IA</div><span class="logo-text">Ivy Africa</span></a>
+      <p>Technology Solutions & Certifications built for Africa. Empowering organisations and individuals across Southern Africa since 2016.</p>
+      <div class="bee-badge"><i class="fas fa-check-circle"></i> 100% Black Owned — BEE Level 1</div>
+    </div>
+    <div class="footer-col">
+      <h4>Divisions</h4>
+      <a href="training.html">Training & Certifications</a>
+      <a href="technology.html">Technology Solutions</a>
+      <a href="education.html">Education</a>
+      <a href="smme.html">SMME Support</a>
+      <a href="consultancy.html">Consultancy</a>
+      <a href="innovation.html">Innovation Lab</a>
+      <a href="ai.html">AI & Emerging Tech</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="careers.html">Careers</a>
+      <a href="news.html">News & Blog</a>
+      <a href="partners.html">Partners</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:info@ivyafrica.co.za"><i class="far fa-envelope" style="margin-right:0.5rem"></i> info@ivyafrica.co.za</a>
+      <a href="tel:+27514834567"><i class="fas fa-phone" style="margin-right:0.5rem"></i> +27 51 483 4567</a>
+      <a href="#"><i class="fas fa-map-marker-alt" style="margin-right:0.5rem"></i> Bloemfontein, Free State</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Ivy Africa. All rights reserved. Founded 2016.</p>
+    <div class="footer-social">
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll Progress
+const progressBar = document.getElementById('progressBar');
+const progressDot = document.getElementById('progressDot');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+  if (progressBar) progressBar.style.height = progress + '%';
+  if (progressDot) progressDot.style.top = progress + '%';
+});
+
+// Header scroll
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+// Smooth scroll for anchors
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => { 
+    e.preventDefault(); 
+    const t = document.querySelector(a.getAttribute('href')); 
+    if(t) t.scrollIntoView({behavior:'smooth'}); 
+  });
+});
+</script>
+</body>
+</html>

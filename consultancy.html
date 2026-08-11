@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultancy | Ivy Africa</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root { --green:#0d8a5e; --green-light:#10b981; --green-glow:rgba(13,138,94,0.3); --navy:#0a1628; --white:#fff; --off-white:#f8fafc; --gray-100:#f1f5f9; --gray-200:#e2e8f0; --gray-400:#94a3b8; --gray-600:#475569; --gray-800:#1e293b; --expo:cubic-bezier(0.16,1,0.3,1); }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Open Sans',sans-serif; background:var(--white); color:var(--gray-800); line-height:1.6; }
+.top-bar { position:fixed; top:0; left:0; right:0; height:40px; background:var(--navy); z-index:1001; display:flex; align-items:center; justify-content:space-between; padding:0 3rem; font-size:0.75rem; }
+.top-bar a { color:var(--gray-400); text-decoration:none; display:flex; align-items:center; gap:0.4rem; }
+.top-bar-left { display:flex; align-items:center; gap:1rem; }
+.header { position:fixed; top:40px; left:0; right:0; height:80px; background:transparent; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:0 3rem; transition:all 0.5s var(--expo); }
+.header.scrolled { top:0; height:64px; background:rgba(10,22,40,0.95); backdrop-filter:blur(20px); }
+.logo { display:flex; align-items:center; gap:0.75rem; text-decoration:none; }
+.logo-img { width:40px; height:40px; background:var(--green); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:18px; }
+.logo-text { font-size:1.5rem; font-weight:700; color:var(--white); }
+.nav { display:flex; align-items:center; gap:2.5rem; }
+.nav-link { color:var(--white); text-decoration:none; font-size:0.875rem; font-weight:500; }
+.cta-btn { background:var(--green); color:var(--white); padding:0.6rem 1.5rem; border-radius:100px; text-decoration:none; font-size:0.875rem; font-weight:600; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span { width:24px; height:2px; background:var(--white); }
+@media(max-width:1024px){ .hamburger{display:flex;} .nav{display:none;} .header,.top-bar{padding:0 1.5rem;} }
+@media(max-width:768px){ .top-bar{display:none;} .header{top:0;} }
+
+.hero { min-height:60vh; background:var(--navy); position:relative; display:flex; align-items:center; padding:140px 3rem 80px; overflow:hidden; }
+.hero-bg { position:absolute; inset:0; background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&q=80'); background-size:cover; background-position:center; filter:brightness(0.25); }
+.hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 30% 50%,rgba(13,138,94,0.2) 0%,transparent 50%); }
+.hero-content { position:relative; z-index:2; max-width:750px; }
+.hero-badge { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(13,138,94,0.15); border:1px solid rgba(13,138,94,0.3); color:var(--green-light); padding:0.4rem 1rem; border-radius:100px; font-size:0.8rem; font-weight:600; margin-bottom:1.5rem; }
+.hero h1 { font-size:clamp(2.5rem,5vw,4rem); font-weight:700; color:var(--white); line-height:1.1; margin-bottom:1.5rem; }
+.hero h1 span { color:var(--green-light); }
+.hero p { font-size:1.125rem; color:var(--gray-400); max-width:600px; margin-bottom:2rem; }
+
+.section-header { text-align:center; margin-bottom:4rem; }
+.section-header h2 { font-size:2.5rem; font-weight:700; color:var(--navy); margin-bottom:1rem; }
+.section-header p { color:var(--gray-600); font-size:1.1rem; max-width:600px; margin:0 auto; }
+
+.services-section { padding:6rem 3rem; background:var(--white); }
+.services-content { max-width:1200px; margin:0 auto; }
+.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.service-card { background:var(--white); border:1px solid var(--gray-200); border-radius:20px; padding:2.5rem; transition:all 0.5s var(--expo); }
+.service-card:hover { transform:translateY(-8px); box-shadow:0 25px 50px -12px rgba(0,0,0,0.12); border-color:transparent; }
+.service-icon { width:64px; height:64px; border-radius:16px; background:var(--green); display:flex; align-items:center; justify-content:center; color:white; font-size:1.5rem; margin-bottom:1.5rem; }
+.service-card h3 { font-size:1.25rem; font-weight:700; color:var(--navy); margin-bottom:0.75rem; }
+.service-card p { font-size:0.9rem; color:var(--gray-600); margin-bottom:1rem; }
+.service-list { list-style:none; }
+.service-list li { display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; color:var(--gray-600); padding:0.3rem 0; }
+.service-list li i { color:var(--green); font-size:0.7rem; }
+
+.process-section { padding:6rem 3rem; background:var(--off-white); }
+.process-content { max-width:1200px; margin:0 auto; }
+.process-steps { display:flex; justify-content:space-between; margin-top:3rem; position:relative; }
+.process-steps::before { content:''; position:absolute; top:28px; left:10%; right:10%; height:3px; background:var(--gray-200); }
+.process-step { text-align:center; width:200px; position:relative; z-index:2; }
+.step-num { width:56px; height:56px; background:var(--green); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.25rem; font-weight:700; margin:0 auto 1rem; }
+.process-step h4 { font-size:1rem; font-weight:700; color:var(--navy); margin-bottom:0.5rem; }
+.process-step p { font-size:0.85rem; color:var(--gray-600); }
+
+.cta-section { padding:6rem 3rem; background:var(--navy); position:relative; overflow:hidden; }
+.cta-section::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 0%,rgba(13,138,94,0.2) 0%,transparent 60%); }
+.cta-content { position:relative; z-index:2; max-width:900px; margin:0 auto; text-align:center; }
+.cta-content h2 { font-size:2.5rem; font-weight:700; color:var(--white); margin-bottom:1rem; }
+.cta-content p { color:var(--gray-400); font-size:1.1rem; margin-bottom:2rem; }
+.cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+.hero-btn-outline { background:transparent; color:var(--white); padding:0.75rem 2rem; border-radius:100px; border:1px solid rgba(255,255,255,0.3); text-decoration:none; font-size:0.9rem; font-weight:600; transition:all 0.4s var(--expo); display:inline-flex; align-items:center; gap:0.5rem; }
+.hero-btn-outline:hover { background:var(--white); color:var(--navy); }
+
+.footer { background:var(--navy); padding:4rem 3rem 2rem; }
+.footer-grid { display:grid; grid-template-columns:2fr repeat(3,1fr); gap:3rem; max-width:1200px; margin:0 auto 3rem; }
+.footer-brand p { color:var(--gray-400); font-size:0.9rem; margin-top:1rem; }
+.bee-badge { display:inline-flex; gap:0.5rem; margin-top:1rem; padding:0.4rem 1rem; background:rgba(13,138,94,0.15); border:1px solid rgba(13,138,94,0.3); border-radius:100px; font-size:0.75rem; color:var(--green-light); font-weight:600; }
+.footer-col h4 { color:var(--white); font-size:0.9rem; font-weight:600; margin-bottom:1.5rem; text-transform:uppercase; }
+.footer-col a { display:block; color:var(--gray-400); text-decoration:none; font-size:0.875rem; padding:0.4rem 0; }
+.footer-bottom { max-width:1200px; margin:0 auto; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.05); display:flex; justify-content:space-between; color:var(--gray-600); font-size:0.8rem; }
+
+@media(max-width:1024px){ .services-grid{grid-template-columns:repeat(2,1fr);} .process-steps{flex-direction:column;gap:2rem;} .process-steps::before{display:none;} .footer-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:768px){ .hero{padding:120px 1.5rem 60px;} .services-section{padding:4rem 1.5rem;} .services-grid{grid-template-columns:1fr;} .process-section{padding:4rem 1.5rem;} .cta-section{padding:4rem 1.5rem;} .footer{padding:3rem 1.5rem 1.5rem;} .footer-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div class="top-bar-left">
+    <a href="index.html"><i class="fas fa-home"></i></a>
+    <a href="careers.html">Careers</a>
+    <a href="news.html">News</a>
+  </div>
+</div>
+<header class="header" id="header">
+  <a href="index.html" class="logo"><div class="logo-img">IA</div><span class="logo-text">Ivy Africa</span></a>
+  <nav class="nav">
+    <a class="nav-link" href="training.html">Training</a>
+    <a class="nav-link" href="technology.html">Technology</a>
+    <a class="nav-link" href="education.html">Education</a>
+    <a class="nav-link" href="smme.html">SMME</a>
+    <a class="nav-link" href="consultancy.html">Consultancy</a>
+    <a class="nav-link" href="innovation.html">Innovation</a>
+    <a class="nav-link" href="ai.html">AI</a>
+    <a href="contact.html" class="cta-btn">Get in Touch</a>
+  </nav>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-chart-line"></i> Consultancy</div>
+    <h1>Strategic Technology <span>Advisory</span></h1>
+    <p>Expert guidance on IT strategy, digital transformation, compliance, and risk management. We help organisations make technology decisions that drive business outcomes.</p>
+    <a href="contact.html" class="cta-btn">Book a Strategy Session</a>
+  </div>
+</section>
+
+<section class="services-section">
+  <div class="services-content">
+    <div class="section-header">
+      <h2>Our Consultancy Services</h2>
+      <p>Independent, vendor-neutral advice backed by deep technical expertise and African market knowledge.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-chess"></i></div>
+        <h3>IT Strategy & Roadmapping</h3>
+        <p>Align your technology investments with business goals. Multi-year roadmaps, budget planning, and vendor selection.</p>
+        <ul class="service-list">
+          <li><i class="fas fa-check"></i> Technology audits</li>
+          <li><i class="fas fa-check"></i> Digital transformation planning</li>
+          <li><i class="fas fa-check"></i> Capex/Opex optimisation</li>
+          <li><i class="fas fa-check"></i> Vendor evaluation</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Risk & Compliance</h3>
+        <p>Navigate POPIA, ISO 27001, and industry-specific regulations with confidence. Gap assessments and remediation.</p>
+        <ul class="service-list">
+          <li><i class="fas fa-check"></i> POPIA compliance audits</li>
+          <li><i class="fas fa-check"></i> ISO 27001 gap analysis</li>
+          <li><i class="fas fa-check"></i> Risk register development</li>
+          <li><i class="fas fa-check"></i> Policy framework design</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-cloud"></i></div>
+        <h3>Cloud & Infrastructure Advisory</h3>
+        <p>Cloud readiness assessments, migration planning, and architecture design for hybrid and multi-cloud environments.</p>
+        <ul class="service-list">
+          <li><i class="fas fa-check"></i> Cloud readiness assessment</li>
+          <li><i class="fas fa-check"></i> TCO analysis</li>
+          <li><i class="fas fa-check"></i> Migration strategy</li>
+          <li><i class="fas fa-check"></i> Data sovereignty planning</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-users-cog"></i></div>
+        <h3>Organisational Change Management</h3>
+        <p>Ensure technology adoption succeeds. Training programmes, communication plans, and stakeholder engagement.</p>
+        <ul class="service-list">
+          <li><i class="fas fa-check"></i> Change impact assessment</li>
+          <li><i class="fas fa-check"></i> Training programme design</li>
+          <li><i class="fas fa-check"></i> Communication strategy</li>
+          <li><i class="fas fa-check"></i> Adoption metrics</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-search-dollar"></i></div>
+        <h3>Due Diligence & Procurement</h3>
+        <p>Independent technology due diligence for mergers, acquisitions, and major procurement decisions.</p>
+        <ul class="service-list">
+          <li><i class="fas fa-check"></i> Technical due diligence</li>
+          <li><i class="fas fa-check"></i> RFP/RFI management</li>
+          <li><i class="fas fa-check"></i> Contract review</li>
+          <li><i class="fas fa-check"></i> Vendor negotiation support</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Skills & Capability Building</h3>
+        <p>Assess, plan, and build internal technology capabilities. Skills gap analysis and development programmes.</p>
+        <ul class="service-list">
+          <li><i class="fas fa-check"></i> Skills gap analysis</li>
+          <li><i class="fas fa-check"></i> Certification pathways</li>
+          <li><i class="fas fa-check"></i> Mentorship programmes</li>
+          <li><i class="fas fa-check"></i> Knowledge transfer</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process-section">
+  <div class="process-content">
+    <div class="section-header">
+      <h2>How We Work</h2>
+      <p>A proven four-step methodology that delivers measurable outcomes.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <h4>Discover</h4>
+        <p>Deep-dive assessment of your current state, challenges, and objectives.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <h4>Design</h4>
+        <p>Develop tailored recommendations, roadmaps, and implementation plans.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <h4>Deliver</h4>
+        <p>Execute with precision — on time, on budget, with full transparency.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <h4>Develop</h4>
+        <p>Continuous improvement, knowledge transfer, and long-term partnership.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-content">
+    <h2>Need Independent Technology Advice?</h2>
+    <p>Book a complimentary discovery session. No obligation — just expert insight into your technology challenges.</p>
+    <div class="cta-buttons">
+      <a href="contact.html" class="cta-btn" style="padding:1rem 2.5rem;font-size:1rem">Book Discovery Session</a>
+      <a href="contact.html" class="hero-btn-outline" style="padding:1rem 2.5rem;font-size:1rem">Download Capability Statement</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><div class="logo-img">IA</div><span class="logo-text">Ivy Africa</span></a>
+      <p>Technology Solutions & Certifications built for Africa.</p>
+      <div class="bee-badge"><i class="fas fa-check-circle"></i> 100% Black Owned — BEE Level 1</div>
+    </div>
+    <div class="footer-col">
+      <h4>Divisions</h4>
+      <a href="training.html">Training</a><a href="technology.html">Technology</a><a href="education.html">Education</a>
+      <a href="smme.html">SMME</a><a href="consultancy.html">Consultancy</a><a href="innovation.html">Innovation</a><a href="ai.html">AI</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About</a><a href="careers.html">Careers</a><a href="news.html">News</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:info@ivyafrica.co.za">info@ivyafrica.co.za</a>
+      <a href="tel:+27514834567">+27 51 483 4567</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2026 Ivy Africa. All rights reserved.</p></div>
+</footer>
+<script>
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>{ if(window.scrollY>50)header.classList.add('scrolled'); else header.classList.remove('scrolled'); });
+</script>
+</body>
+</html>
